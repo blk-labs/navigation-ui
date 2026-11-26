@@ -21,3 +21,12 @@ export interface EcomNavProps {
   /** Called with the subroute's `route` string when clicked in controlled mode. */
   onNavigate?: (route: string) => void;
 }
+
+export interface MobileMenuProps {
+  routes: EcomNavRoute[];
+  openRoute: string | null;
+  onToggle: (label: string) => void;
+  activeSubRoute?: string;
+  onNavigate?: (route: string) => void;
+  onClose: () => void;
+}

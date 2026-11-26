@@ -64,7 +64,7 @@ export default function Components() {
 
   return (
     <div className="bg-primary p-5 col-center min-h-screen">
-      <section className="w-full px-6 flex flex-col gap-15 items-center">
+      <section className="w-full h-max px-6 flex flex-col gap-15 items-center">
         <div className="flex w-full items-center flex-col gap-6">
           <div>
             <h2 className="text-gray-50 text-2xl font-medium">Mobile Navigation</h2>
@@ -133,7 +133,7 @@ export default function Components() {
             />
           </Container>
         </div>
-        <div className="flex w-full h-[90vh] items-center flex-col gap-6">
+        <div className="flex w-full h-[70vh] items-center flex-col gap-6">
           <div>
             <h2 className="text-gray-50 text-2xl font-medium">Animated Ecommerce Nav</h2>
           </div>
@@ -143,6 +143,20 @@ export default function Components() {
               activeSubRoute={activeEcomSubRoute}
               onNavigate={setActiveEcomSubRoute}
             />
+          </Container>
+        </div>
+        <div className="flex w-full  items-center flex-col gap-6">
+          <div>
+            <h2 className="text-gray-50 text-2xl font-medium">Animated Ecommerce Nav (Mobile)</h2>
+          </div>
+          <Container className="bg-neutral-200 p-6 ">
+            <MobileFrame className="p-0!" size="md">
+              <EcomNav
+                routes={navRoutes}
+                activeSubRoute={activeEcomSubRoute}
+                onNavigate={setActiveEcomSubRoute}
+              />
+            </MobileFrame>
           </Container>
         </div>
       </section>

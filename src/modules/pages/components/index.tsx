@@ -69,9 +69,29 @@ export default function Components() {
           <div>
             <h2 className="text-gray-50 text-2xl font-medium">Mobile Navigation</h2>
           </div>
-          <MobileFrame size="md">
-            <MobileNavBase routes={MobileNavRoutes} activeRoute={active} onNavigate={setActive} />
-          </MobileFrame>
+          <Container className="bg-neutral-200! flex items-center justify-between h-max p-6  w-full">
+            <div>
+              <h4 className="font-medium mb-4 text-3xl">Regular</h4>
+              <MobileFrame size="md">
+                <MobileNavBase
+                  routes={MobileNavRoutes}
+                  activeRoute={active}
+                  onNavigate={setActive}
+                />
+              </MobileFrame>
+            </div>
+            <div>
+              <h4 className="font-medium mb-4 text-3xl">Animated</h4>
+              <MobileFrame size="md">
+                <MobileNavBase
+                  routes={MobileNavRoutes}
+                  activeRoute={active}
+                  onNavigate={setActive}
+                  variant="animated"
+                />
+              </MobileFrame>
+            </div>
+          </Container>
         </div>
 
         {/* ── Base variant (no agencies) ── */}

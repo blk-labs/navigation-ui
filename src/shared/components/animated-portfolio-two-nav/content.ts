@@ -1,7 +1,4 @@
-import type {
-  PortfolioTwoFooterLink,
-  PortfolioTwoNavLink,
-} from './types';
+import type { PortfolioTwoFooterLink, PortfolioTwoNavLink } from './types';
 
 export const defaultLinks: PortfolioTwoNavLink[] = [
   { id: 'home', label: 'Home', href: '/' },
@@ -23,11 +20,11 @@ export const defaultLinks: PortfolioTwoNavLink[] = [
     label: 'Services',
     href: '/services',
     children: [
-      { label: 'Mobile Dev', href: '/services/mobile-dev' },
-      { label: 'Product Dev', href: '/services/product-dev' },
+      { label: 'Mobile Dev', mobileLabel: 'Mobile Development', href: '/services/mobile-dev' },
+      { label: 'Product Dev', mobileLabel: 'Product Development', href: '/services/product-dev' },
       { label: 'Web Design', href: '/services/web-design' },
       { label: 'UI/UX', href: '/services/ui-ux' },
-      { label: 'Web Dev', href: '/services/web-dev' },
+      { label: 'Web Dev', mobileLabel: 'Web Development', href: '/services/web-dev' },
       { label: 'Consultation', href: '/services/consultation' },
     ],
   },

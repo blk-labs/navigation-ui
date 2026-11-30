@@ -1,5 +1,6 @@
 export interface PortfolioTwoSubLink {
   label: string;
+  mobileLabel?: string;
   href: string;
 }
 

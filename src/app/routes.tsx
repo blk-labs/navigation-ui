@@ -49,10 +49,6 @@ export const router: ReturnType<typeof createBrowserRouter> = createBrowserRoute
     element: <AnimatedCompanyNavPage />,
   },
   {
-    path: '/animated-portfolio-nav',
-    element: <AnimatedPortfolioNavPage />,
-  },
-  {
     path: '/animated-portfolio-nav/*',
     element: <AnimatedPortfolioNavPage />,
   },

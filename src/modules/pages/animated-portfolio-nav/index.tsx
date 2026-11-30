@@ -16,7 +16,7 @@ const libraryLinks: PortfolioNavLink[] = defaultLinks.map((link) => ({
 
 export default function AnimatedPortfolioNavPage() {
   return (
-    <div className="min-h-screen bg-[#ebedf3]">
+    <div className="min-h-screen bg-white min-[960px]:bg-[#ebedf3]">
       <AnimatedPortfolioNav brandHref={pagePath} links={libraryLinks} />
     </div>
   );

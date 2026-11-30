@@ -4,16 +4,30 @@ import type { BaseProps } from './types';
 import { ICON } from '@/shared/utils/icon';
 import { AnimatePresence, motion } from 'motion/react';
 import { renderIcon } from '../common/RenderIcon';
+import AnimatedNav from './AnimatedNav';
 
 export default function MobileNavBase({
   routes,
   activeRoute,
   onNavigate,
   maxVisibleRoutes = 5,
+  variant = 'regular',
 }: BaseProps) {
-  const [moreOpen, setMoreOpen] = useState(false);
+  const props = {
+    routes,
+    activeRoute,
+    onNavigate,
+    maxVisibleRoutes,
+  };
 
-  const max = Math.max(1, maxVisibleRoutes);
+  if (variant === 'animated') return <AnimatedNav {...props} />;
+
+  return <Regular {...props} />;
+}
+
+function Regular({ routes, activeRoute, onNavigate, maxVisibleRoutes }: BaseProps) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const max = Math.max(1, maxVisibleRoutes ?? 5);
   const visible = routes.slice(0, max);
   const overflow = routes.slice(max);
   const hasOverflow = overflow.length > 0;

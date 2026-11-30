@@ -1,5 +1,6 @@
 export const ICON = {
   HOME: 'ri:home-9-line',
+  HOME_LINE: 'ri:home-line',
   HOME_FILLED: 'ri:home-9-fill',
   PLUS: 'ri:add-line',
   CARDS: 'ri:bank-card-line',
@@ -27,6 +28,10 @@ export const ICON = {
   SIDEBAR_FOLD: 'ri:sidebar-fold-line',
   SIDEBAR_UNFOLD: 'ri:sidebar-unfold-line',
   SEARCH: 'ri:search-line',
+  DASHBOARD: 'ri:layout-grid-line',
+  DASHBOARD_LINE: 'ri:dashboard-line',
+  INFO: 'ri:information-line',
+  NEWSPAPER: 'ri:newspaper-line',
   DASHBOARD_GRID: 'ri:layout-grid-line',
   NOTIFICATION: 'ri:notification-3-line',
   USER: 'ri:user-3-line',

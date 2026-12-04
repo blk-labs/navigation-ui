@@ -19,7 +19,7 @@ Add Remix icons in `src/shared/utils/icon.ts`, then render them with Iconify:
 import { ICON } from '@/shared/utils/icon';
 import { Icon } from '@iconify/react';
 
-<Icon icon={ICON.DASHBOARD} fontSize={18} />;
+<Icon icon={ICON.DASHBOARD_GRID} fontSize={18} />;
 ```
 
 ## Usage

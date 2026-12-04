@@ -28,7 +28,7 @@ export default function Navbar({
           <button className="size-13 bg-primary-800 cursor-pointer rounded-[14px] text-gray-50 flex-center @md:hidden!">
             <Icon icon={ICON.MENU} fontSize={20} />
           </button>
-          <Logo hasLabel />
+          <Logo hasLabel inert={isControlled} />
 
           <nav className="flex-center hidden! @md:flex! gap-8">
             {routes.map((el) =>

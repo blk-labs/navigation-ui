@@ -3,7 +3,8 @@ import { Icon } from '@iconify/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { classNames } from '../utils/classNames';
-import logo from './logo.png';
+import PreviewLink from '../common/PreviewLink';
+import logo from './logo.svg';
 import { defaultLinks } from './content';
 import type { AnimatedPortfolioNavProps, PortfolioNavLink } from './types';
 
@@ -37,24 +38,16 @@ function MenuItem({
   current,
   onHoverStart,
   onHoverEnd,
+  onNavigate,
 }: {
   link: PortfolioNavLink;
   expanded: boolean;
   current: boolean;
   onHoverStart: () => void;
   onHoverEnd: () => void;
+  onNavigate?: (href: string) => void;
 }) {
-  return (
-    <Link
-      to={link.href}
-      aria-label={link.label}
-      aria-current={current ? 'page' : undefined}
-      onMouseEnter={onHoverStart}
-      onMouseLeave={onHoverEnd}
-      onFocus={onHoverStart}
-      onBlur={onHoverEnd}
-      className={focusRing}
-    >
+  const content = (
       <motion.span
         layout
         initial={false}
@@ -95,6 +88,25 @@ function MenuItem({
           )}
         </AnimatePresence>
       </motion.span>
+  );
+
+  const props = {
+    'aria-label': link.label,
+    'aria-current': current ? ('page' as const) : undefined,
+    onMouseEnter: onHoverStart,
+    onMouseLeave: onHoverEnd,
+    onFocus: onHoverStart,
+    onBlur: onHoverEnd,
+    className: focusRing,
+  };
+
+  return onNavigate ? (
+    <button type="button" onClick={() => { onNavigate(link.href); }} {...props}>
+      {content}
+    </button>
+  ) : (
+    <Link to={link.href} {...props}>
+      {content}
     </Link>
   );
 }
@@ -104,7 +116,9 @@ export default function AnimatedPortfolioNav({
   brandHref = '/',
   links = defaultLinks,
   activeHref,
+  onNavigate,
   defaultHoveredId = null,
+  mobileViewportHeight,
   className,
 }: AnimatedPortfolioNavProps) {
   const location = useLocation();
@@ -134,7 +148,7 @@ export default function AnimatedPortfolioNav({
   );
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen || onNavigate) return;
     const desktopQuery = window.matchMedia('(min-width: 960px)');
     const previousOverflow = document.body.style.overflow;
     const updateOverflow = () => {
@@ -146,7 +160,7 @@ export default function AnimatedPortfolioNav({
       document.body.style.overflow = previousOverflow;
       desktopQuery.removeEventListener('change', updateOverflow);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, onNavigate]);
 
   const toggleMobileMenu = () => {
     if (mobileOpen) {
@@ -166,13 +180,14 @@ export default function AnimatedPortfolioNav({
   return (
     <header className={classNames('@container relative bg-[#3660da]', className)}>
       <div className="relative h-[124px] @min-[960px]:hidden">
-        <Link
+        <PreviewLink
           to={brandHref}
+          preview={Boolean(onNavigate)}
           className={classNames('absolute right-4 top-11 size-14 rounded-full', focusRing)}
-          aria-label={brandName}
+          ariaLabel={brandName}
         >
           <img src={logo} alt="" className="size-14 rounded-full" />
-        </Link>
+        </PreviewLink>
 
         <div
           className={classNames(
@@ -196,6 +211,11 @@ export default function AnimatedPortfolioNav({
               }, 700);
             }
           }}
+          style={
+            mobileViewportHeight === undefined || !mobileOpen
+              ? undefined
+              : { height: Math.max(mobileViewportHeight - 44, 56) }
+          }
         >
           <button
             type="button"
@@ -251,11 +271,17 @@ export default function AnimatedPortfolioNav({
             <ul>
               {links.map((link) => (
                 <li key={link.id} className="border-b border-[#83a5ef]">
-                  <Link
+                  <PreviewLink
                     to={link.href}
-                    aria-current={isCurrent(link.href, current, links) ? 'page' : undefined}
+                    preview={Boolean(onNavigate)}
+                    ariaLabel={link.label}
+                    ariaCurrent={isCurrent(link.href, current, links) ? 'page' : undefined}
+                    onClick={onNavigate ? () => {
+                      onNavigate(link.href);
+                      closeMobileMenu();
+                    } : undefined}
                     className={classNames(
-                      'flex h-[69px] items-center gap-2 text-[28px] leading-9 font-light',
+                      'flex h-[69px] w-full items-center gap-2 text-[28px] leading-9 font-light',
                       focusRing,
                     )}
                   >
@@ -263,7 +289,7 @@ export default function AnimatedPortfolioNav({
                       <Icon icon={link.icon} fontSize={16} aria-hidden="true" />
                     </span>
                     <span>{link.label}</span>
-                  </Link>
+                  </PreviewLink>
                 </li>
               ))}
             </ul>
@@ -272,9 +298,9 @@ export default function AnimatedPortfolioNav({
       </div>
 
       <div className="mx-auto hidden max-w-360 items-center justify-between gap-6 px-5 py-5 @min-[960px]:flex @min-[960px]:px-20">
-        <Link to={brandHref} className={classNames('shrink-0', focusRing)} aria-label={brandName}>
+        <PreviewLink to={brandHref} preview={Boolean(onNavigate)} className={classNames('shrink-0', focusRing)} ariaLabel={brandName}>
           <img src={logo} alt="" className="size-[52px] rounded-full" />
-        </Link>
+        </PreviewLink>
 
         <nav aria-label="Primary" className="flex items-center justify-end gap-2">
           {links.map((link) => {
@@ -292,6 +318,7 @@ export default function AnimatedPortfolioNav({
                 onHoverEnd={() => {
                   setHoveredId(null);
                 }}
+                onNavigate={onNavigate}
               />
             );
           })}

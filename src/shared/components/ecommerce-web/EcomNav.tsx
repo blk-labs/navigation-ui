@@ -5,8 +5,8 @@ import { Icon } from '@iconify/react';
 import Logo from '../Logo';
 import { classNames } from '../utils/classNames';
 import Searchbox from '../Search/Searchbox';
-import type { EcomNavProps, SubRoute, MobileMenuProps } from './types';
-import { Link } from 'react-router-dom';
+import type { EcomNavProps, EcomNavRoute, SubRoute, MobileMenuProps } from './types';
+import { Link, useNavigate } from 'react-router-dom';
 import { useContainerWidth } from '@/shared/hooks/useContainerWidth';
 const MOBILE_MAX = 768;
 
@@ -25,35 +25,51 @@ const groupSubRoutes = (subRoutes: SubRoute[]) => {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavProps) {
+  const navigate = useNavigate();
   const [hovered, setHovered] = useState<string | null>(null);
-  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
+  const [preview, setPreview] = useState<SubRoute | null>(null);
   const [headerRef, width] = useContainerWidth<HTMLElement>();
   const isMobile = width !== null && width < MOBILE_MAX;
   const isControlled = activeSubRoute !== undefined;
   const [menuOpen, setMenuOpen] = useState(false);
   const [openRoute, setOpenRoute] = useState<string | null>(null);
   const activeRoute = routes.find((r) => r.label === hovered);
+  const selectedCategory = activeSubRoute
+    ? routes.find(
+        (route) =>
+          route.route === activeSubRoute ||
+          route.subRoutes?.some((sub) => sub.route === activeSubRoute),
+      )
+    : undefined;
   const subRoutes = activeRoute?.subRoutes;
   const showPanel = !!subRoutes?.length;
-  const image = previewSrc ?? subRoutes?.[0]?.image;
+  const image = preview ?? subRoutes?.[0];
 
   const close = () => {
     setHovered(null);
-    setPreviewSrc(null);
+    setPreview(null);
   };
 
   useEffect(() => {
-    routes.forEach((r) =>
-      r.subRoutes?.forEach((s) => {
-        const img = new Image();
-        img.src = s.image;
-      }),
-    );
+    const sources = new Set(routes.flatMap((route) => route.subRoutes?.map((sub) => sub.image) ?? []));
+    sources.forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+    });
   }, [routes]);
 
   const closeMenu = () => {
     setMenuOpen(false);
     setOpenRoute(null);
+  };
+
+  const navigateCategory = (route: EcomNavRoute) => {
+    const destination = route.route ?? `/${route.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    if (isControlled) onNavigate?.(destination);
+    else void navigate(destination);
+    close();
+    closeMenu();
   };
 
   if (!isMobile && menuOpen) closeMenu();
@@ -75,7 +91,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
           )}
         </AnimatePresence>
         <nav className="relative z-10 w-full h-max text-sm px-4 pt-14 py-6 @md:px-16 text-neutral-50 @md:py-7 bg-accent-600 flex-between">
-          <Logo hasLabel={!isMobile} />
+          <Logo hasLabel={!isMobile} inert={isControlled} />
           {!isMobile && <Searchbox variant="animated" />}
           {isMobile ? (
             <button
@@ -117,6 +133,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
                 onToggle={(label) => {
                   setOpenRoute((cur) => (cur === label ? null : label));
                 }}
+                onCategoryNavigate={navigateCategory}
                 activeSubRoute={activeSubRoute}
                 onNavigate={onNavigate}
                 onClose={closeMenu}
@@ -129,17 +146,22 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
               {routes.map((el) => (
                 <button
                   key={el.label}
+                  type="button"
+                  aria-current={selectedCategory === el ? 'page' : undefined}
                   onMouseEnter={() => {
                     setHovered(el.label);
-                    setPreviewSrc(null);
+                    setPreview(null);
                   }}
                   onFocus={() => {
                     setHovered(el.label);
-                    setPreviewSrc(null);
+                    setPreview(null);
+                  }}
+                  onClick={() => {
+                    if (!el.subRoutes?.length) navigateCategory(el);
                   }}
                   className="relative py-1.5 px-4 cursor-pointer"
                 >
-                  {hovered === el.label && (
+                  {(hovered === el.label || (!hovered && selectedCategory === el)) && (
                     <motion.span
                       layoutId="nav-indicator"
                       className="absolute inset-0 rounded-full bg-accent-500"
@@ -149,7 +171,9 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
                   <span
                     className={classNames(
                       'relative z-10 transition-colors duration-200',
-                      hovered === el.label ? 'text-white' : 'text-neutral-950',
+                      hovered === el.label || (!hovered && selectedCategory === el)
+                        ? 'text-white'
+                        : 'text-neutral-950',
                     )}
                   >
                     {el.label}
@@ -211,7 +235,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
                                     setHovered(null);
                                   }}
                                   onMouseEnter={() => {
-                                    setPreviewSrc(link.image);
+                                    setPreview(link);
                                   }}
                                   className={classNames(
                                     'group relative cursor-pointer block overflow-hidden text-left text-lg leading-normal text-neutral-50',
@@ -225,7 +249,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
                                   key={link.route}
                                   to={link.route}
                                   onMouseEnter={() => {
-                                    setPreviewSrc(link.image);
+                                    setPreview(link);
                                   }}
                                   onClick={() => {
                                     setHovered(null);
@@ -241,7 +265,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
                       </motion.div>
                     </AnimatePresence>
 
-                    <PreviewImage src={image} />
+                    <PreviewImage src={image?.image} index={image?.imageIndex} />
                   </div>
                 </motion.div>
               )}
@@ -253,21 +277,34 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
   );
 }
 
-function PreviewImage({ src }: { src?: string }) {
+function PreviewImage({ src, index }: { src?: string; index?: number }) {
   return (
     <div className="relative size-56 shrink-0 overflow-hidden rounded-3xl">
       <AnimatePresence initial={false}>
         {src && (
           <motion.img
             loading="lazy"
-            key={src}
+            key={`${src}:${String(index ?? 'full')}`}
             src={src}
             alt=""
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { delay: 0.25, duration: 0 } }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute inset-0 size-full object-cover"
+            className={classNames(
+              'absolute object-cover',
+              index === undefined ? 'inset-0 size-full' : 'max-w-none',
+            )}
+            style={
+              index === undefined
+                ? undefined
+                : {
+                    width: '300%',
+                    height: '300%',
+                    left: `${String(-(index % 3) * 100)}%`,
+                    top: `${String(-Math.floor(index / 3) * 100)}%`,
+                  }
+            }
           />
         )}
       </AnimatePresence>
@@ -330,6 +367,7 @@ function MobileMenu({
   onToggle,
   activeSubRoute,
   onNavigate,
+  onCategoryNavigate,
   onClose,
 }: MobileMenuProps) {
   const isControlled = activeSubRoute !== undefined;
@@ -355,14 +393,18 @@ function MobileMenu({
           >
             <button
               type="button"
+              aria-current={!hasSub && activeSubRoute === el.route ? 'page' : undefined}
               aria-expanded={hasSub ? isOpen : undefined}
               aria-controls={hasSub ? panelId : undefined}
               onClick={() => {
                 if (hasSub) {
                   onToggle(el.label);
-                } else return;
+                } else onCategoryNavigate(el);
               }}
-              className="w-full cursor-pointer text-lg py-2 flex-between"
+              className={classNames(
+                'w-full cursor-pointer text-lg py-2 flex-between',
+                !hasSub && activeSubRoute === el.route && 'underline underline-offset-4',
+              )}
             >
               {el.label}
               {hasSub && (

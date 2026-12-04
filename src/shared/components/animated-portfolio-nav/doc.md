@@ -1,10 +1,10 @@
-# Animated portfolio navigation
+# Portfolio navigation
 
-Library component for a portfolio-site header with boxy icon pills that expand into text labels. The preview page is `src/modules/pages/animated-portfolio-nav` at `/animated-portfolio-nav`. The project homepage only links here. It does not render this component.
+`PortfolioNavBase` shares links, brand props, selected route, and navigation callback across `regular` and `animated` variants. Both appear at web and mobile widths in `/components`. The original animated standalone page remains at `/animated-portfolio-nav`.
 
 ## What it renders
 
-- Blue bar (`#3660da`) with the circular BLK mark on the left.
+- Blue bar (`#3660da`) with the circular BLK mark from `logo.svg` on the left.
 - Four menu pills on the right: Home, About, Portfolio, Blog.
 - Default: `56×56` icon tiles (`#4b7ce6` fill, `#9cc0f4` border, white Remix icons).
 - Hover / keyboard focus: the pill eases wider, changes to `#f5f6fa`, and the 14px label slides up as the icon slides out.
@@ -32,9 +32,10 @@ import { Icon } from '@iconify/react';
 ## Usage
 
 ```tsx
-import AnimatedPortfolioNav from '@/shared/components/animated-portfolio-nav';
+import { PortfolioNavBase } from '@/shared/components/animated-portfolio-nav';
 
-<AnimatedPortfolioNav />;
+<PortfolioNavBase links={links} activeHref={activeHref} onNavigate={setActiveHref} />;
+<PortfolioNavBase links={links} activeHref={activeHref} onNavigate={setActiveHref} variant="animated" />;
 ```
 
-Pass `links` to replace the defaults. `activeHref` overrides the router path. `defaultHoveredId` expands a pill on first render for stories.
+The regular variant shows static labeled desktop pills and an immediate mobile dropdown. The animated variant keeps the original expanding pills and mobile panel animation. Passing `onNavigate` makes navigation controlled: link clicks update the supplied state, while the brand stays dormant. Without it, links use the router. `activeHref` overrides the router path. `mobileViewportHeight` fits an open mobile menu to a fixed preview frame. `defaultHoveredId` expands an animated pill on first render for stories.

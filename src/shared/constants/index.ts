@@ -1,6 +1,8 @@
 import type { NavRoute } from '../components/MobileNav';
 import type { SidebarRoutes } from '../components/Sidebar';
 import type { EcomNavRoute } from '../components/ecommerce-web';
+import { defaultCategories } from '../components/ecommerce-nav/content';
+import { toAnimatedRoutes } from '../components/ecommerce-nav/routeAdapters';
 import { ICON } from '../utils/icon';
 
 export const MobileNavRoutes: NavRoute[] = [
@@ -328,10 +330,12 @@ export const navRoutes: EcomNavRoute[] = [
       },
     ],
   },
-  { label: 'Fashion' },
-  { label: 'Home' },
-  { label: 'Supermarket' },
-  { label: 'Gadgets' },
-  { label: 'Kitchen' },
-  { label: 'Office' },
+  ...toAnimatedRoutes(defaultCategories.slice(2)).map((route) => ({
+    ...route,
+    subRoutes: route.subRoutes?.slice(0, 9).map((subRoute, imageIndex) => ({
+      ...subRoute,
+      image: `/images/${route.label.toLowerCase()}-grid.jpg`,
+      imageIndex,
+    })),
+  })),
 ];

@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
+import PreviewLink from '../common/PreviewLink';
 import AnnouncementBar from './AnnouncementBar';
 import { defaultAnnouncement, defaultLogin, defaultNavItems, defaultSignup } from './content';
 import logo from './logo.svg';
@@ -62,6 +63,7 @@ export default function WebsiteNav({
   brandHref = '/',
   items = defaultNavItems,
   activeHref,
+  onNavigate,
   announcement = defaultAnnouncement,
   offlineMessage,
   login = defaultLogin,
@@ -120,9 +122,14 @@ export default function WebsiteNav({
       }}
     >
       <div className="flex items-center justify-between gap-4 bg-[#30354a] px-4 py-4 @min-[960px]:grid @min-[960px]:grid-cols-[1fr_auto_1fr] @min-[960px]:px-8">
-        <Link to={brandHref} className="flex w-fit items-center" onClick={close}>
+        <PreviewLink
+          to={brandHref}
+          preview={Boolean(onNavigate)}
+          className="flex w-fit items-center"
+          onClick={close}
+        >
           <img src={logo} alt={brandName} className="h-10 w-auto shrink-0" />
-        </Link>
+        </PreviewLink>
 
         <nav
           ref={desktopNavRef}
@@ -170,7 +177,30 @@ export default function WebsiteNav({
               );
             }
 
-            return (
+            const content = (
+              <>
+                {indicated ? <NavPill layoutId="website-nav-pill" /> : null}
+                <span className="relative z-10">{item.label}</span>
+              </>
+            );
+
+            return onNavigate ? (
+              <button
+                key={item.label}
+                type="button"
+                aria-current={item.label === activeLabel ? 'page' : undefined}
+                className={classNames(linkClass, 'cursor-pointer')}
+                onMouseEnter={() => {
+                  revealFromPointer(item);
+                }}
+                onClick={() => {
+                  onNavigate(item.href);
+                  close();
+                }}
+              >
+                {content}
+              </button>
+            ) : (
               <Link
                 key={item.label}
                 to={item.href}
@@ -181,8 +211,7 @@ export default function WebsiteNav({
                 }}
                 onClick={close}
               >
-                {indicated ? <NavPill layoutId="website-nav-pill" /> : null}
-                <span className="relative z-10">{item.label}</span>
+                {content}
               </Link>
             );
           })}
@@ -190,8 +219,9 @@ export default function WebsiteNav({
 
         <div className="hidden items-center justify-end gap-2 @min-[960px]:flex">
           {login ? (
-            <Link
+            <PreviewLink
               to={login.href}
+              preview={Boolean(onNavigate)}
               onClick={close}
               className={classNames(
                 'rounded-xl bg-[#353d57] px-4 py-2 text-sm font-medium text-[#f5f6fa] transition-colors hover:bg-[#3d4667]',
@@ -199,11 +229,12 @@ export default function WebsiteNav({
               )}
             >
               {login.label}
-            </Link>
+            </PreviewLink>
           ) : null}
           {signup ? (
-            <Link
+            <PreviewLink
               to={signup.href}
+              preview={Boolean(onNavigate)}
               onClick={close}
               className={classNames(
                 'rounded-xl bg-[#f5f6fa] px-4 py-2 text-sm font-semibold text-[#30354a] transition-colors hover:bg-white',
@@ -211,7 +242,7 @@ export default function WebsiteNav({
               )}
             >
               {signup.label}
-            </Link>
+            </PreviewLink>
           ) : null}
         </div>
 
@@ -275,6 +306,19 @@ export default function WebsiteNav({
                         )}
                       />
                     </button>
+                  ) : onNavigate ? (
+                    <button
+                      type="button"
+                      aria-current={item.label === activeLabel ? 'page' : undefined}
+                      className={classNames(itemClass, 'cursor-pointer')}
+                      onClick={() => {
+                        onNavigate(item.href);
+                        close();
+                      }}
+                    >
+                      {indicated ? <NavPill layoutId="website-nav-pill-mobile" /> : null}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
                   ) : (
                     <Link
                       to={item.href}
@@ -290,10 +334,21 @@ export default function WebsiteNav({
                     <div id={`website-nav-mobile-${item.label}`} className="px-1 py-3">
                       {item.menu.kind === 'categories' ? (
                         <div className="rounded-2xl bg-[#353d57] p-4">
-                          <CategoryPanel menu={item.menu} showLabel={false} onNavigate={close} />
+                          <CategoryPanel
+                            menu={item.menu}
+                            showLabel={false}
+                            onClose={close}
+                            onNavigate={onNavigate}
+                            activeHref={current}
+                          />
                         </div>
                       ) : (
-                        <DirectoryPanel menu={item.menu} onNavigate={close} />
+                        <DirectoryPanel
+                          menu={item.menu}
+                          onClose={close}
+                          onNavigate={onNavigate}
+                          activeHref={current}
+                        />
                       )}
                     </div>
                   ) : null}
@@ -315,7 +370,12 @@ export default function WebsiteNav({
             if (event.target === event.currentTarget) close();
           }}
         >
-          <DesktopMenu menu={desktopMenu} onNavigate={close} />
+          <DesktopMenu
+            menu={desktopMenu}
+            onClose={close}
+            onNavigate={onNavigate}
+            activeHref={current}
+          />
         </div>
       ) : null}
     </header>

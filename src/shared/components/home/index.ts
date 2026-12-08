@@ -1,2 +1,10 @@
 export { default as HomeHero } from './HomeHero';
 export { default as HomeNavbar } from './HomeNavbar';
+export { default as HomeWebsiteShowcase } from './HomeWebsiteShowcase';
+export { default as HomeEnterpriseShowcase } from './HomeEnterpriseShowcase';
+export { default as HomeEcommerceShowcase } from './HomeEcommerceShowcase';
+export { default as HomeMobileShowcase } from './HomeMobileShowcase';
+export { default as HomeGovernmentShowcase } from './HomeGovernmentShowcase';
+export { default as HomeSaasShowcase } from './HomeSaasShowcase';
+export { default as HomePortfolioShowcase } from './HomePortfolioShowcase';
+export { default as HomeLibraryFooter } from './HomeLibraryFooter';

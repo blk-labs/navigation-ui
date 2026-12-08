@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 import type { HeaderProps } from '.';
 import Logo from '../Logo';
+import logo from './logo.svg';
 import { classNames } from '../utils/classNames';
 import { ICON } from '@/shared/utils/icon';
 import { NavLink } from 'react-router-dom';
@@ -17,7 +18,7 @@ export default function Navbar({
   const isControlled = activeRoute !== undefined;
 
   return (
-    <Popover>
+    <Popover defState={userPortal?.defaultOpen}>
       <div className="@container w-full">
         <header
           className={classNames(
@@ -28,7 +29,7 @@ export default function Navbar({
           <button className="size-13 bg-primary-800 cursor-pointer rounded-[14px] text-gray-50 flex-center @md:hidden!">
             <Icon icon={ICON.MENU} fontSize={20} />
           </button>
-          <Logo hasLabel inert={isControlled} />
+          <Logo src={logo} hasLabel inert={isControlled} />
 
           <nav className="flex-center hidden! @md:flex! gap-8">
             {routes.map((el) =>

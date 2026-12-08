@@ -17,11 +17,18 @@ import {
 } from '@/shared/components/ecommerce-nav/libraryContent';
 import WebsiteNav from '@/shared/components/website-nav';
 import AnimatedCompanyNav from '@/shared/components/animated-company-nav';
-import { PortfolioNavBase } from '@/shared/components/animated-portfolio-nav';
+import AnimatedPortfolioNav from '@/shared/components/animated-portfolio-nav';
+import AnimatedPortfolioTwoNav from '@/shared/components/animated-portfolio-two-nav';
 import {
   libraryPortfolioLinks,
   portfolioPagePath,
 } from '@/shared/components/animated-portfolio-nav/libraryContent';
+import {
+  libraryPortfolioTwoLegalLinks,
+  libraryPortfolioTwoLinks,
+  libraryPortfolioTwoSocialLinks,
+  portfolioTwoPagePath,
+} from '@/shared/components/animated-portfolio-two-nav/libraryContent';
 import {
   libraryWebsiteItems,
   libraryWebsiteLogin,
@@ -47,7 +54,7 @@ const DEMO_AGENCIES: UserPortalProps['agencies'] = [
   { label: 'Agency 2', value: 'agency_2' },
 ];
 
-export default function Components() {
+export default function Playground() {
   const [active, setActive] = useState(MobileNavRoutes[0]?.route ?? '');
   const [activeNavRoute, setActiveNavRoute] = useState(GOV_PORTAL_ROUTES[0]?.route ?? '');
   const [activeSidebarRoute, setActiveSidebarRoute] = useState(
@@ -69,6 +76,9 @@ export default function Components() {
   );
   const [activePortfolioHref, setActivePortfolioHref] = useState(
     libraryPortfolioLinks.at(0)?.href ?? '',
+  );
+  const [activePortfolioTwoHref, setActivePortfolioTwoHref] = useState(
+    libraryPortfolioTwoLinks.at(0)?.href ?? '',
   );
 
   // UserPortal state
@@ -143,6 +153,14 @@ export default function Components() {
     links: libraryPortfolioLinks,
     activeHref: activePortfolioHref,
     onNavigate: setActivePortfolioHref,
+  };
+  const portfolioTwoProps = {
+    brandHref: portfolioTwoPagePath,
+    links: libraryPortfolioTwoLinks,
+    legalLinks: libraryPortfolioTwoLegalLinks,
+    socialLinks: libraryPortfolioTwoSocialLinks,
+    activeHref: activePortfolioTwoHref,
+    onNavigate: setActivePortfolioTwoHref,
   };
 
   return (
@@ -292,28 +310,28 @@ export default function Components() {
           </Container>
         </div>
         <div id="portfolio-navigation" className="flex w-full items-center flex-col gap-6">
-          <h2 className="text-gray-50 text-2xl font-medium">Portfolio Navigation</h2>
-          <Container className="bg-neutral-200! min-h-[45vh] p-6 w-full">
-            <h3 className="font-medium mb-4 text-3xl">Regular (Web)</h3>
-            <PortfolioNavBase {...portfolioProps} />
+          <h2 className="text-gray-50 text-2xl font-medium">Portfolio Nav (Boxy Menu)</h2>
+          <Container size="full" className="bg-[#ebedf3]! min-h-[920px] p-6 w-full">
+            <h3 className="font-medium mb-4 text-3xl">Web</h3>
+            <AnimatedPortfolioNav {...portfolioProps} />
           </Container>
-          <Container className="bg-neutral-200! min-h-[45vh] p-6 w-full">
-            <h3 className="font-medium mb-4 text-3xl">Animated (Web)</h3>
-            <PortfolioNavBase {...portfolioProps} variant="animated" />
+        </div>
+        <div
+          id="animated-portfolio-two-navigation"
+          className="flex w-full items-center flex-col gap-6"
+        >
+          <h2 className="text-gray-50 text-2xl font-medium">
+            Animated Portfolio Prototype Two Nav (Dark Overlay)
+          </h2>
+          <Container size="full" className="bg-neutral-200! p-6 w-full">
+            <h3 className="font-medium mb-4 text-3xl">Web</h3>
+            <AnimatedPortfolioTwoNav {...portfolioTwoProps} previewHeight={920} />
           </Container>
-          <Container className="bg-neutral-200! flex flex-wrap justify-around gap-6 p-6 w-full">
-            <div>
-              <h3 className="font-medium mb-4 text-3xl">Regular (Mobile)</h3>
-              <MobileFrame className="p-0!" size="md">
-                <PortfolioNavBase {...portfolioProps} mobileViewportHeight={720} />
-              </MobileFrame>
-            </div>
-            <div>
-              <h3 className="font-medium mb-4 text-3xl">Animated (Mobile)</h3>
-              <MobileFrame className="p-0!" size="md">
-                <PortfolioNavBase {...portfolioProps} variant="animated" mobileViewportHeight={720} />
-              </MobileFrame>
-            </div>
+          <Container className="bg-neutral-200! flex flex-col items-center p-6 w-full">
+            <h3 className="font-medium mb-4 text-3xl">Mobile</h3>
+            <MobileFrame className="p-0!" size="lg">
+              <AnimatedPortfolioTwoNav {...portfolioTwoProps} previewHeight={844} />
+            </MobileFrame>
           </Container>
         </div>
       </section>

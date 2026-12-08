@@ -6,14 +6,14 @@ import logo from './logo.svg';
 import './home.css';
 
 const links = [
-  { label: 'Home', href: '/' },
-  { label: 'Websites', href: '/website-nav' },
-  { label: 'Dashboard', href: '/enterprise-nav' },
-  { label: 'Ecommerce', href: '/ecommerce-nav' },
-  { label: 'Mobile', href: '/components#mobile-navigation' },
-  { label: 'Govt. Portal', href: '/components#government-portal' },
-  { label: 'Large Saas', href: '/components#large-saas' },
-  { label: 'Portfolio website', href: '/animated-portfolio-nav' },
+  { label: 'Home', href: '#' },
+  { label: 'Websites', href: '#website-navigation' },
+  { label: 'Dashboard', href: '#enterprise-dashboard' },
+  { label: 'Ecommerce', href: '#ecommerce-navigation' },
+  { label: 'Mobile', href: '#mobile-navigation' },
+  { label: 'Govt. Portal', href: '#government-portal' },
+  { label: 'Large Saas', href: '#large-saas-platform' },
+  { label: 'Portfolio website', href: '#portfolio-website' },
 ] as const;
 
 const desktopLinkClass =
@@ -29,14 +29,10 @@ function NavItem({
   onClick,
 }: (typeof links)[number] & { mobile?: boolean; onClick?: () => void }) {
   const className = mobile ? mobileLinkClass : desktopLinkClass;
-  return href.includes('#') ? (
+  return (
     <a href={href} className={className} onClick={onClick}>
       {label}
     </a>
-  ) : (
-    <Link to={href} className={className} onClick={onClick}>
-      {label}
-    </Link>
   );
 }
 
@@ -79,7 +75,7 @@ export default function HomeNavbar() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKeyDown);
-      menuButton?.focus();
+      menuButton?.focus({ preventScroll: true });
     };
   }, [open]);
 

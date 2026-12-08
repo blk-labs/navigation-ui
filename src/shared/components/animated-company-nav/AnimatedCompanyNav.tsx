@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
 import { AnimatePresence, motion, stagger, useReducedMotion, type Variants } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ICON } from '@/shared/utils/icon';
 import { useContainerWidth } from '@/shared/hooks/useContainerWidth';
 import { classNames } from '../utils/classNames';
 import PreviewLink from '../common/PreviewLink';
@@ -71,7 +69,8 @@ export default function AnimatedCompanyNav({
   const reduceMotion = useReducedMotion();
   const [containerRef, containerWidth] = useContainerWidth<HTMLDivElement>();
   const expandedHeight =
-    openHeight ?? (containerWidth !== null && containerWidth < 960 ? MOBILE_OPEN_HEIGHT : OPEN_HEIGHT);
+    openHeight ??
+    (containerWidth !== null && containerWidth < 960 ? MOBILE_OPEN_HEIGHT : OPEN_HEIGHT);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -157,11 +156,17 @@ export default function AnimatedCompanyNav({
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={toggle}
           >
-            <Icon
-              icon={open ? ICON.CLOSE : ICON.MENU}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
               aria-hidden="true"
-              className="text-[30px] @min-[960px]:text-2xl"
-            />
+              className="size-[30px] @min-[960px]:size-6"
+            >
+              <path d={open ? 'M5 5l14 14M19 5 5 19' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
           </button>
 
           <PreviewLink
@@ -204,7 +209,9 @@ export default function AnimatedCompanyNav({
           id={menuId}
           className="absolute inset-x-0 top-32 z-10 h-[calc(100dvh-8rem)] overflow-x-hidden overflow-y-auto px-6 text-white @min-[960px]:top-20 @min-[960px]:h-[calc(70vh-5rem)]"
           style={
-            openHeight === undefined ? undefined : { height: `calc(${String(openHeight)}px - 8rem)` }
+            openHeight === undefined
+              ? undefined
+              : { height: `calc(${String(openHeight)}px - 8rem)` }
           }
           aria-label="Primary"
           aria-hidden={!open}

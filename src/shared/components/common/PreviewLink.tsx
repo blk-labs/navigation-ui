@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { FocusEventHandler, MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 interface PreviewLinkProps {
@@ -8,6 +8,8 @@ interface PreviewLinkProps {
   ariaLabel?: string;
   ariaCurrent?: 'page';
   onClick?: () => void;
+  onMouseEnter?: MouseEventHandler<HTMLElement>;
+  onFocus?: FocusEventHandler<HTMLElement>;
   children: ReactNode;
 }
 
@@ -18,6 +20,8 @@ export default function PreviewLink({
   ariaLabel,
   ariaCurrent,
   onClick,
+  onMouseEnter,
+  onFocus,
   children,
 }: PreviewLinkProps) {
   if (preview) {
@@ -28,6 +32,8 @@ export default function PreviewLink({
         aria-label={ariaLabel}
         aria-current={ariaCurrent}
         onClick={onClick}
+        onMouseEnter={onMouseEnter}
+        onFocus={onFocus}
       >
         {children}
       </button>
@@ -41,6 +47,8 @@ export default function PreviewLink({
       aria-label={ariaLabel}
       aria-current={ariaCurrent}
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onFocus={onFocus}
     >
       {children}
     </Link>

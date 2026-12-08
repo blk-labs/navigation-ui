@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { classNames } from '../utils/classNames';
+import PreviewLink from '../common/PreviewLink';
 import logo from './logo.png';
 import menuIcon from './menu-icon.svg';
 import panelImage from './panel-image.svg';
@@ -41,25 +42,28 @@ function isCurrent(href: string, current: string, links: readonly PortfolioTwoNa
 
 function FooterGroup({
   links,
-  onNavigate,
+  onClose,
+  preview,
 }: {
   links: readonly PortfolioTwoFooterLink[];
-  onNavigate: () => void;
+  onClose: () => void;
+  preview: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-4">
       {links.map((link) => (
-        <Link
+        <PreviewLink
           key={link.href}
           to={link.href}
-          onClick={onNavigate}
+          preview={preview}
+          onClick={preview ? undefined : onClose}
           className={classNames(
             'text-lg leading-6 text-[#727487] transition-colors hover:text-[#f1f2f5]',
             focusRing,
           )}
         >
           {link.label}
-        </Link>
+        </PreviewLink>
       ))}
     </div>
   );
@@ -73,6 +77,8 @@ export default function AnimatedPortfolioTwoNav({
   socialLinks = defaultSocialLinks,
   panelImageSrc = panelImage,
   activeHref,
+  onNavigate,
+  previewHeight,
   defaultOpen = false,
   defaultHoveredId = null,
   className,
@@ -107,24 +113,41 @@ export default function AnimatedPortfolioTwoNav({
   }, [open, close]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || onNavigate) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [open]);
+  }, [open, onNavigate]);
+
+  const select = (href: string) => {
+    onNavigate?.(href);
+    close();
+  };
 
   const currentLink = links.find((link) => isCurrent(link.href, current, links));
   const focusedId = hoveredId ?? currentLink?.id ?? links[0]?.id;
 
   return (
-    <div className={classNames('@container bg-[#14161f]', className)}>
+    <div
+      className={classNames(
+        '@container bg-[#14161f]',
+        previewHeight !== undefined && 'relative overflow-hidden',
+        className,
+      )}
+      style={previewHeight === undefined ? undefined : { height: previewHeight }}
+    >
       <header className="relative z-20 bg-[#101116] px-4 pt-[52px] @min-[960px]:px-16 @min-[960px]:pt-4">
         <div className="flex items-center justify-between pb-[23px] @min-[960px]:pb-4">
-          <Link to={brandHref} className={classNames('shrink-0', focusRing)} aria-label={brandName}>
+          <PreviewLink
+            to={brandHref}
+            preview={Boolean(onNavigate)}
+            className={classNames('shrink-0', focusRing)}
+            ariaLabel={brandName}
+          >
             <img src={logo} alt="" className="size-[52px] rounded-full @min-[960px]:size-12" />
-          </Link>
+          </PreviewLink>
 
           <button
             type="button"
@@ -140,7 +163,7 @@ export default function AnimatedPortfolioTwoNav({
             <img src={menuIcon} alt="" className="size-10 @min-[960px]:size-6" />
           </button>
         </div>
-        <div className="h-px w-full bg-[#313341]" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-[#313341]" aria-hidden="true" />
       </header>
 
       <AnimatePresence>
@@ -149,13 +172,16 @@ export default function AnimatedPortfolioTwoNav({
             key="overlay"
             id={menuId}
             role="dialog"
-            aria-modal="true"
+            aria-modal={previewHeight === undefined}
             aria-label="Site menu"
             initial={{ y: '-100%' }}
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={overlayTransition}
-            className="fixed inset-0 z-50 flex bg-[#20212a] will-change-transform @min-[960px]:bg-[rgba(33,34,43,0.8)] @min-[960px]:backdrop-blur-[12px]"
+            className={classNames(
+              'inset-0 z-50 flex bg-[#20212a] will-change-transform @min-[960px]:bg-[rgba(33,34,43,0.8)] @min-[960px]:backdrop-blur-[12px]',
+              previewHeight === undefined ? 'fixed' : 'absolute',
+            )}
           >
             <div
               className={classNames('relative h-full w-full @min-[960px]:hidden', navFont)}
@@ -212,16 +238,20 @@ export default function AnimatedPortfolioTwoNav({
                             />
                           </button>
                         ) : (
-                          <Link
+                          <PreviewLink
                             to={link.href}
-                            onClick={close}
+                            preview={Boolean(onNavigate)}
+                            ariaCurrent={isCurrent(link.href, current, links) ? 'page' : undefined}
+                            onClick={() => {
+                              select(link.href);
+                            }}
                             className={classNames(
                               'flex h-[60px] items-center text-[28px] leading-9 font-light text-[#f1f2f5]',
                               focusRing,
                             )}
                           >
                             {link.label}
-                          </Link>
+                          </PreviewLink>
                         )}
 
                         <AnimatePresence initial={false}>
@@ -237,16 +267,20 @@ export default function AnimatedPortfolioTwoNav({
                             >
                               {children.map((child) => (
                                 <li key={child.href}>
-                                  <Link
+                                  <PreviewLink
                                     to={child.href}
-                                    onClick={close}
+                                    preview={Boolean(onNavigate)}
+                                    ariaCurrent={current === child.href ? 'page' : undefined}
+                                    onClick={() => {
+                                      select(child.href);
+                                    }}
                                     className={classNames(
                                       'flex h-[39px] items-center text-[16px] leading-6 text-[#aeb7cc] transition-colors hover:text-[#f1f2f5]',
                                       focusRing,
                                     )}
                                   >
                                     {child.mobileLabel ?? child.label}
-                                  </Link>
+                                  </PreviewLink>
                                 </li>
                               ))}
                             </motion.ul>
@@ -260,26 +294,28 @@ export default function AnimatedPortfolioTwoNav({
                 <div className="mt-auto flex shrink-0 items-end justify-between pt-[130px] text-[16px] leading-6 text-[#aeb7cc]">
                   <div className="flex flex-col gap-[18px]">
                     {legalLinks.map((link) => (
-                      <Link
+                      <PreviewLink
                         key={link.href}
                         to={link.href}
-                        onClick={close}
+                        preview={Boolean(onNavigate)}
+                        onClick={onNavigate ? undefined : close}
                         className={classNames('hover:text-[#f1f2f5]', focusRing)}
                       >
                         {link.label}
-                      </Link>
+                      </PreviewLink>
                     ))}
                   </div>
                   <div className="flex flex-col items-end gap-[18px] text-right">
                     {socialLinks.map((link) => (
-                      <Link
+                      <PreviewLink
                         key={link.href}
                         to={link.href}
-                        onClick={close}
+                        preview={Boolean(onNavigate)}
+                        onClick={onNavigate ? undefined : close}
                         className={classNames('hover:text-[#f1f2f5]', focusRing)}
                       >
                         {link.label}
-                      </Link>
+                      </PreviewLink>
                     ))}
                   </div>
                 </div>
@@ -335,9 +371,13 @@ export default function AnimatedPortfolioTwoNav({
                             dimmed && 'opacity-30',
                           )}
                         >
-                          <Link
+                          <PreviewLink
                             to={link.href}
-                            onClick={close}
+                            preview={Boolean(onNavigate)}
+                            ariaCurrent={isCurrent(link.href, current, links) ? 'page' : undefined}
+                            onClick={() => {
+                              select(link.href);
+                            }}
                             className={classNames(
                               'text-[30px] leading-[44px] font-light transition-colors @min-[960px]:text-[36px]',
                               active ? 'text-[#f1f2f5]' : 'text-[#727487]',
@@ -345,7 +385,7 @@ export default function AnimatedPortfolioTwoNav({
                             )}
                           >
                             {link.label}
-                          </Link>
+                          </PreviewLink>
 
                           {children.length > 0 ? (
                             <div
@@ -369,9 +409,13 @@ export default function AnimatedPortfolioTwoNav({
                                       'opacity-30',
                                   )}
                                 >
-                                  <Link
+                                  <PreviewLink
                                     to={child.href}
-                                    onClick={close}
+                                    preview={Boolean(onNavigate)}
+                                    ariaCurrent={current === child.href ? 'page' : undefined}
+                                    onClick={() => {
+                                      select(child.href);
+                                    }}
                                     onMouseEnter={() => {
                                       setHoveredChildHref(child.href);
                                     }}
@@ -387,7 +431,7 @@ export default function AnimatedPortfolioTwoNav({
                                     )}
                                   >
                                     {`${child.label}${index < children.length - 1 ? ',' : ''}`}
-                                  </Link>
+                                  </PreviewLink>
                                 </div>
                               ))}
                             </div>
@@ -398,8 +442,12 @@ export default function AnimatedPortfolioTwoNav({
                   </ul>
 
                   <div className="mt-[min(50vh,450px)] flex flex-wrap items-center justify-between gap-6">
-                    <FooterGroup links={legalLinks} onNavigate={close} />
-                    <FooterGroup links={socialLinks} onNavigate={close} />
+                    <FooterGroup links={legalLinks} onClose={close} preview={Boolean(onNavigate)} />
+                    <FooterGroup
+                      links={socialLinks}
+                      onClose={close}
+                      preview={Boolean(onNavigate)}
+                    />
                   </div>
                 </nav>
               </div>

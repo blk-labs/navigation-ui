@@ -297,7 +297,7 @@ export default function AnimatedPortfolioNav({
         </div>
       </div>
 
-      <div className="mx-auto hidden max-w-360 items-center justify-between gap-6 px-5 py-5 @min-[960px]:flex @min-[960px]:px-20">
+      <div className="mx-auto hidden max-w-360 items-center justify-between gap-6 px-5 py-[26px] @min-[960px]:flex @min-[960px]:px-20">
         <PreviewLink to={brandHref} preview={Boolean(onNavigate)} className={classNames('shrink-0', focusRing)} ariaLabel={brandName}>
           <img src={logo} alt="" className="size-[52px] rounded-full" />
         </PreviewLink>

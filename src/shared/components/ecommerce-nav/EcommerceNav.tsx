@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
+import Icon from './EcommerceIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
 import PreviewLink from '../common/PreviewLink';
-import logo from '../website-nav/logo.svg';
+import logo from './logo.svg';
 import { defaultAccountHref, defaultCartHref, defaultCategories, defaultHelpHref } from './content';
 import type { EcommerceCategory, EcommerceColumn, EcommerceNavProps } from './types';
 
@@ -415,13 +415,13 @@ export default function EcommerceNav({
       {mobileOpen && mobileCategory?.menu ? (
         <div className="bg-white px-4 py-4 @min-[960px]:hidden">
           <div className="rounded-3xl border-8 border-[#30354a] bg-[#353d57] px-6 py-6">
-              <MenuColumns
-                columns={mobileCategory.menu}
-                stacked
-                onClose={closeMenus}
-                onNavigate={onNavigate}
-                activeHref={pathname}
-              />
+            <MenuColumns
+              columns={mobileCategory.menu}
+              stacked
+              onClose={closeMenus}
+              onNavigate={onNavigate}
+              activeHref={pathname}
+            />
           </div>
         </div>
       ) : null}

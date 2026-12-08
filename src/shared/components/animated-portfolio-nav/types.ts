@@ -5,7 +5,7 @@ export interface PortfolioNavLink {
   icon: string;
 }
 
-export interface PortfolioNavProps {
+export interface AnimatedPortfolioNavProps {
   brandName?: string;
   brandHref?: string;
   links?: readonly PortfolioNavLink[];
@@ -17,5 +17,3 @@ export interface PortfolioNavProps {
   mobileViewportHeight?: number;
   className?: string;
 }
-
-export type AnimatedPortfolioNavProps = PortfolioNavProps;

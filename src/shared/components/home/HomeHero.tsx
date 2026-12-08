@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { GitHubIcon, ReactIcon, ViteIcon } from './HomeIcons';
 import './home.css';
 
@@ -13,6 +13,7 @@ function AnimatedHeading() {
   const [characterCount, setCharacterCount] = useState(phrases[0].length);
   const [phase, setPhase] = useState<Phase>('hold');
   const phrase = phrases[phraseIndex];
+  const visiblePhrase = phrase.slice(0, reduceMotion ? phrase.length : characterCount);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -45,22 +46,18 @@ function AnimatedHeading() {
       <span className="block">Navigation for</span>
       <span className="sr-only">websites, online stores, SaaS products, and mobile apps</span>
       <span className="block min-h-[1.04em]" aria-hidden="true">
-        <AnimatePresence initial={false} mode="popLayout">
-          {Array.from(phrase.slice(0, reduceMotion ? phrase.length : characterCount)).map(
-            (character, index) => (
-              <motion.span
-                key={`${phraseIndex.toString()}-${index.toString()}`}
-                initial={{ opacity: 0.35, color: '#8c94ba' }}
-                animate={{ opacity: 1, color: '#3d4667' }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="inline-block whitespace-pre"
-              >
-                {character}
-              </motion.span>
-            ),
-          )}
-        </AnimatePresence>
+        {visiblePhrase.slice(0, -1)}
+        {visiblePhrase && (
+          <motion.span
+            key={`${phraseIndex.toString()}-${visiblePhrase.length.toString()}`}
+            initial={reduceMotion ? false : { color: '#8c94ba' }}
+            animate={{ color: '#3d4667' }}
+            transition={{ duration: 0.16 }}
+            className="inline-block whitespace-pre"
+          >
+            {visiblePhrase.slice(-1)}
+          </motion.span>
+        )}
         {!reduceMotion && <span className="home-caret" />}
       </span>
     </h1>

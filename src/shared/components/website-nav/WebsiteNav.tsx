@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
 import { motion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
-import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
 import PreviewLink from '../common/PreviewLink';
@@ -16,6 +14,42 @@ const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd47e]';
 
 const pillTransition = { type: 'spring', stiffness: 460, damping: 36 } as const;
+
+function ChevronDownIcon({ size, className }: { size: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  );
+}
 
 const tabText = {
   idle: 'text-[#f5f6fa]',
@@ -164,10 +198,8 @@ export default function WebsiteNav({
                 >
                   {indicated ? <NavPill layoutId="website-nav-pill" /> : null}
                   <span className="relative z-10">{item.label}</span>
-                  <Icon
-                    icon={ICON.ARROW_DOWN}
-                    fontSize={16}
-                    aria-hidden="true"
+                  <ChevronDownIcon
+                    size={16}
                     className={classNames(
                       'relative z-10 transition-transform duration-300',
                       menuOpen && 'rotate-180',
@@ -259,7 +291,7 @@ export default function WebsiteNav({
             setMobileOpen((open) => !open);
           }}
         >
-          <Icon icon={ICON.MENU} fontSize={20} aria-hidden="true" />
+          <MenuIcon />
         </button>
       </div>
 
@@ -296,10 +328,8 @@ export default function WebsiteNav({
                     >
                       {indicated ? <NavPill layoutId="website-nav-pill-mobile" /> : null}
                       <span className="relative z-10">{item.label}</span>
-                      <Icon
-                        icon={ICON.ARROW_DOWN}
-                        fontSize={18}
-                        aria-hidden="true"
+                      <ChevronDownIcon
+                        size={18}
                         className={classNames(
                           'relative z-10 transition-transform duration-300',
                           menuOpen && 'rotate-180',

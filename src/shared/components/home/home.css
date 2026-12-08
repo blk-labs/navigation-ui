@@ -2,6 +2,189 @@
   background: radial-gradient(circle at 25% 38%, #faf8ff 0%, #f5f2fe 52%, #ebe6fb 100%);
 }
 
+.home-preview-grid {
+  background-color: #e1dcf5;
+  background-image: radial-gradient(circle, #fff 1.6px, transparent 1.7px);
+  background-position: 3px 3px;
+  background-size: 24px 24px;
+}
+
+.home-enterprise-bg {
+  background: radial-gradient(ellipse at 52% 40%, #e9e5fc 0%, #f3eefc 66%, #faf7fe 100%);
+}
+
+.home-enterprise-stage aside > div:first-child {
+  padding-top: 30px;
+  padding-inline: 26px;
+}
+
+.home-enterprise-stage aside > div:first-child img {
+  height: 48px;
+}
+
+.home-enterprise-stage aside > div:first-child button {
+  width: 48px;
+  height: 48px;
+}
+
+.home-enterprise-stage aside > div:nth-child(2) {
+  padding-top: 43px;
+}
+
+.home-enterprise-stage aside > div:nth-child(3) {
+  margin-top: 28px;
+}
+
+.home-enterprise-stage aside > div:last-child {
+  padding-bottom: 22px;
+}
+
+.home-ecommerce-preview nav[aria-label='Breadcrumb'] {
+  width: 422px;
+  max-width: calc(100% - 32px);
+  margin-top: 34px;
+  margin-left: 32px;
+}
+
+.home-ecommerce-preview [data-ecommerce-desktop] {
+  padding-left: 50px;
+  padding-right: 38px;
+}
+
+.home-ecommerce-preview [data-ecommerce-desktop] > div:nth-child(2) {
+  max-width: 422px;
+}
+
+.home-ecommerce-preview [data-ecommerce-desktop] > div:last-child {
+  gap: 10px;
+}
+
+.home-ecommerce-preview nav[aria-label='Categories'] ul {
+  gap: 38px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.home-mobile-preview nav.bg-primary {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.home-mobile-preview nav.bg-primary > div.absolute {
+  margin-bottom: 32px;
+}
+
+.home-mobile-preview nav.bg-primary > div.absolute > button:last-child {
+  width: 64px;
+  height: 64px;
+}
+
+.home-government-nav {
+  width: 151.5152%;
+  transform: scale(0.66);
+  transform-origin: top left;
+}
+
+.home-government-preview header {
+  padding-block: 30px;
+}
+
+.home-government-preview .home-government-account-menu {
+  right: -28px !important;
+  margin-top: 16px !important;
+}
+
+.home-government-preview .home-government-account-menu > aside {
+  min-width: 248px;
+  gap: 6px;
+}
+
+.home-government-preview .home-government-account-menu > aside > div:nth-of-type(2) {
+  gap: 8px;
+  padding-block: 4px;
+}
+
+.home-government-preview .home-government-agency-menu {
+  top: 30px !important;
+  bottom: auto !important;
+  min-width: 216px !important;
+}
+
+.home-government-preview .home-government-agency-menu li {
+  padding-block: 9px;
+  background: transparent;
+}
+
+.home-government-preview .home-government-agency-menu li:hover {
+  background: #f5f6f8;
+}
+
+.home-saas-stage [aria-label='user-account'] figure {
+  background: #fff;
+}
+
+.home-saas-stage [aria-label='user-account'] figure span {
+  display: none;
+}
+
+.home-portfolio-nav,
+.home-portfolio-two-nav {
+  width: 146.4129%;
+  transform: scale(0.683);
+  transform-origin: top left;
+}
+
+.home-portfolio-preview header > div:last-child {
+  padding-block: 24px;
+}
+
+.home-portfolio-preview header [aria-label='BLK Labs'] img {
+  width: 48px;
+  height: 48px;
+}
+
+.home-portfolio-preview nav[aria-label='Primary'] {
+  transform: scale(0.95);
+  transform-origin: right center;
+}
+
+@media (max-width: 640px) {
+  .home-portfolio-nav,
+  .home-portfolio-two-nav {
+    width: 100%;
+    transform: none;
+  }
+
+  .home-portfolio-preview header > div:last-child {
+    padding-block: 0;
+  }
+
+  .home-government-nav {
+    width: 100%;
+    transform: none;
+  }
+
+  .home-government-preview header {
+    padding-block: 24px;
+  }
+
+  .home-government-preview header a span {
+    display: none;
+  }
+
+  .home-government-preview .home-government-account-menu {
+    right: 0 !important;
+    margin-top: 8px !important;
+  }
+
+  .home-government-preview .home-government-agency-menu {
+    position: static !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+}
+
 .home-caret {
   display: inline-block;
   width: 4px;

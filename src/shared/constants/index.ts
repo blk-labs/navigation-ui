@@ -29,6 +29,7 @@ export const MobileNavRoutes: NavRoute[] = [
     route: '/invest',
     icon: ICON.INVEST,
     activeIcon: ICON.INVEST_FILLED,
+    badge: 4,
   },
   {
     label: 'Profile',

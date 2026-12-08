@@ -7,7 +7,7 @@ import EcommerceNavPage from '@/modules/pages/ecommerce-nav';
 import EnterpriseNavPage from '@/modules/pages/enterprise-nav';
 import WebsiteNavPage from '@/modules/pages/website-nav';
 import AppLayout from '@/shared/components/layout/AppLayout';
-import Components from '@/modules/pages/components';
+import Playground from '@/modules/pages/playground';
 
 export const router: ReturnType<typeof createBrowserRouter> = createBrowserRouter([
   {
@@ -18,7 +18,7 @@ export const router: ReturnType<typeof createBrowserRouter> = createBrowserRoute
     path: '/components',
     element: (
       <AppLayout>
-        <Components />
+        <Playground />
       </AppLayout>
     ),
   },

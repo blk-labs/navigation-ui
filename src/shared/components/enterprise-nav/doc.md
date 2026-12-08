@@ -1,35 +1,17 @@
 # Enterprise navigation
 
-Library component for the BLK Labs enterprise sidebar. The preview page is `src/modules/pages/enterprise-nav` at `/enterprise-nav`. The project homepage only links here. It does not render this component.
+## Demo
 
-## What it renders
+The Enterprise Dashboard section on `/`, the standalone `/enterprise-nav` page, and its own section in `/components`.
 
-- Expanded sidebar: logo, collapse control, search, main menu, folders, settings, support, and the signed-in account.
-- Collapsed rail: icons only. A count badge becomes a red dot. Search expands the sidebar again.
-- User Management opens in two steps. The first click shows Individuals and Businesses. Clicking Businesses shows NGOs, Limited Liability, and Partnerships. Clicking User Management again closes the group. Nested labels are `#7e8cb2`, and each open level has a `#836af0` vertical line.
-- The current route highlights in `#a290f4`. Hover fills a top-level row with `#353d57`.
-- `syncing` shows a spinning refresh icon on each top-level item.
-- The account control opens a profile card with Sign out.
+## Props and state
 
-## Icons
+`EnterpriseNav` accepts `items`, `folders`, `utility`, `user`, `brandName`, `brandHref`, `activeHref`, `syncing`, `onSignOut`, and `className`. A navigation item can have nested `children` and a count or pill `badge`. `collapsed` with `onCollapsedChange` controls the sidebar width; `defaultCollapsed`, `defaultOpenIds`, and `defaultProfileOpen` set initial states.
 
-Add Remix icons in `src/shared/utils/icon.ts`, then render them with Iconify:
+## Variant and responsive behavior
 
-```tsx
-import { ICON } from '@/shared/utils/icon';
-import { Icon } from '@iconify/react';
+There is one enterprise design. It is a full-height sidebar with expanded and icon-rail states, nested menus, search, and a profile menu. It does not switch to a separate mobile navigation layout; place it in a sized or scrollable frame for narrow previews.
 
-<Icon icon={ICON.DASHBOARD_GRID} fontSize={18} />;
-```
+## Copying this folder
 
-## Usage
-
-```tsx
-import EnterpriseNav from '@/shared/components/enterprise-nav';
-
-<EnterpriseNav />;
-```
-
-Pass `items`, `folders`, and `utility` to replace the default links. A count badge is `{ kind: 'count', value: 4 }`. A pill is `{ kind: 'pill', label: 'Badge', tone: 'accent' }` or `tone: 'muted'` for the New badge.
-
-`activeHref` overrides the router path. `defaultCollapsed`, `defaultOpenIds`, and `defaultProfileOpen` set the first render, which is what the stories use.
+The logo SVG is included here. Also copy `src/shared/components/utils/classNames.ts`, `src/shared/hooks/useOutsideClick.ts`, and `src/shared/utils/icon.ts`, or replace those imports. Install `@iconify/react` and `react-router-dom`; render inside a router.

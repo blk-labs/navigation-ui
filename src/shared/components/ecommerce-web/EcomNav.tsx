@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, type Variants } from 'motion/react';
 
-import { Icon } from '@iconify/react';
+import Icon from '../ecommerce-nav/EcommerceIcon';
 import Logo from '../Logo';
+import logo from './logo.svg';
 import { classNames } from '../utils/classNames';
 import Searchbox from '../Search/Searchbox';
 import type { EcomNavProps, EcomNavRoute, SubRoute, MobileMenuProps } from './types';
@@ -51,7 +52,9 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
   };
 
   useEffect(() => {
-    const sources = new Set(routes.flatMap((route) => route.subRoutes?.map((sub) => sub.image) ?? []));
+    const sources = new Set(
+      routes.flatMap((route) => route.subRoutes?.map((sub) => sub.image) ?? []),
+    );
     sources.forEach((src) => {
       if (!src) return;
       const img = new Image();
@@ -91,7 +94,7 @@ export default function EcomNav({ routes, activeSubRoute, onNavigate }: EcomNavP
           )}
         </AnimatePresence>
         <nav className="relative z-10 w-full h-max text-sm px-4 pt-14 py-6 @md:px-16 text-neutral-50 @md:py-7 bg-accent-600 flex-between">
-          <Logo hasLabel={!isMobile} inert={isControlled} />
+          <Logo src={logo} hasLabel={!isMobile} inert={isControlled} />
           {!isMobile && <Searchbox variant="animated" />}
           {isMobile ? (
             <button

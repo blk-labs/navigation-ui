@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { BaseProps } from '.';
-import { renderIcon } from '../common/RenderIcon';
+import MobileNavIcon from './MobileNavIcon';
 import { motion, AnimatePresence } from 'motion/react';
-import { Icon } from '@iconify/react';
 import { ICON } from '@/shared/utils/icon';
 
 const springBody = { type: 'spring', stiffness: 450, damping: 40, mass: 0.9 } as const;
@@ -111,7 +110,7 @@ export default function AnimatedNav({
               transition={springBody}
               className="relative z-10 flex-center"
             >
-              {renderIcon(active ? (r.activeIcon ?? r.icon) : r.icon)}
+              <MobileNavIcon icon={active ? (r.activeIcon ?? r.icon) : r.icon} />
             </motion.span>
 
             <AnimatePresence initial={false} mode="popLayout">
@@ -128,6 +127,11 @@ export default function AnimatedNav({
                 </motion.span>
               )}
             </AnimatePresence>
+            {r.badge !== undefined ? (
+              <span className="absolute right-2 top-1.5 z-20 grid size-3.5 place-items-center rounded-full bg-[#ef4444] text-[8px] font-semibold leading-none text-white">
+                {r.badge}
+              </span>
+            ) : null}
           </motion.button>
         );
       })}
@@ -189,7 +193,7 @@ export default function AnimatedNav({
                       </motion.span>
 
                       <span className="size-12 flex-center shrink-0">
-                        {renderIcon(active ? (r.activeIcon ?? r.icon) : r.icon)}
+                        <MobileNavIcon icon={active ? (r.activeIcon ?? r.icon) : r.icon} />
                       </span>
                     </motion.button>
                   </motion.div>
@@ -214,7 +218,7 @@ export default function AnimatedNav({
               transition={springRotate}
               className="flex-center"
             >
-              <Icon icon={ICON.PLUS} fontSize={30} />
+              <MobileNavIcon icon={ICON.PLUS} size={30} />
             </motion.span>
           </button>
         </div>

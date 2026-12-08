@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Icon } from '@iconify/react';
+import Icon from './EnterpriseIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
 import { defaultFolders, defaultItems, defaultUser, defaultUtility } from './content';
-import logo from '../website-nav/logo.svg';
+import logo from './logo.svg';
 import type {
   EnterpriseBadge,
   EnterpriseFolder,

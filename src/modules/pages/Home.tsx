@@ -1,16 +1,30 @@
-import { HomeHero, HomeNavbar } from '@/shared/components/home';
-
-
+import {
+  HomeEnterpriseShowcase,
+  HomeEcommerceShowcase,
+  HomeHero,
+  HomeGovernmentShowcase,
+  HomeLibraryFooter,
+  HomeNavbar,
+  HomeMobileShowcase,
+  HomePortfolioShowcase,
+  HomeSaasShowcase,
+  HomeWebsiteShowcase,
+} from '@/shared/components/home';
 export default function Home() {
   return (
     <>
       <HomeNavbar />
       <main className="bg-[#f5f2fe]">
         <HomeHero />
-        <section className="px-8 py-10">          
-        </section>
+        <HomeWebsiteShowcase />
+        <HomeEnterpriseShowcase />
+        <HomeEcommerceShowcase />
+        <HomeMobileShowcase />
+        <HomeGovernmentShowcase />
+        <HomeSaasShowcase />
+        <HomePortfolioShowcase />
+        <HomeLibraryFooter />
       </main>
     </>
   );
 }
-

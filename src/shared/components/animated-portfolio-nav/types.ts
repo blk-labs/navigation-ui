@@ -10,6 +10,10 @@ export interface AnimatedPortfolioNavProps {
   brandHref?: string;
   links?: readonly PortfolioNavLink[];
   activeHref?: string;
+  /** Select a link without changing the browser route, as in the component gallery. */
+  onNavigate?: (href: string) => void;
   defaultHoveredId?: string | null;
+  /** Height of a fixed mobile preview frame. */
+  mobileViewportHeight?: number;
   className?: string;
 }

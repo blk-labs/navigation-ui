@@ -1,0 +1,33 @@
+.code-snippet .shiki,
+.code-snippet-fallback {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  background: transparent !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.625rem;
+  text-align: left;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-snippet-fallback {
+  color: #30354a;
+}
+
+.code-snippet .line[data-highlighted='true'] {
+  background: #f0edff;
+}
+
+.code-snippet-numbered .line::before {
+  display: inline-block;
+  width: 2.75rem;
+  padding-right: 1rem;
+  color: #9295a3;
+  content: attr(data-line);
+  text-align: right;
+  user-select: none;
+}

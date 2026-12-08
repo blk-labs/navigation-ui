@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
 import Home from '@/modules/pages/Home';
 import AnimatedCompanyNavPage from '@/modules/pages/animated-company-nav';
 import AnimatedPortfolioNavPage from '@/modules/pages/animated-portfolio-nav';
@@ -7,26 +7,32 @@ import EcommerceNavPage from '@/modules/pages/ecommerce-nav';
 import EnterpriseNavPage from '@/modules/pages/enterprise-nav';
 import WebsiteNavPage from '@/modules/pages/website-nav';
 import AppLayout from '@/shared/components/layout/AppLayout';
-import Components from '@/modules/pages/components';
+import Playground from '@/modules/pages/playground';
 
 export const router: ReturnType<typeof createBrowserRouter> = createBrowserRouter([
   {
     path: '/',
+    element: <Home />,
+  },
+  {
+    path: '/components',
     element: (
       <AppLayout>
-        <Outlet />
+        <Playground />
       </AppLayout>
     ),
-    children: [
-      {
-        index: true,
-        element: <Home />,
-      },
-      {
-        path: '/components',
-        element: <Components />,
-      },
-    ],
+  },
+  {
+    path: '/website-nav/*',
+    element: <WebsiteNavPage />,
+  },
+  {
+    path: '/enterprise-nav/*',
+    element: <EnterpriseNavPage />,
+  },
+  {
+    path: '/ecommerce-nav/*',
+    element: <EcommerceNavPage />,
   },
   {
     path: '/animated-company-nav',

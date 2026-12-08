@@ -1,35 +1,17 @@
 # Website navigation
 
-Library component for the BLK Labs site header. The preview page is `src/modules/pages/website-nav` at `/website-nav`. The project homepage only links here. It does not render this component.
+## Demo
 
-## What it renders
+Option 1 on `/`, web and mobile in `/components`, and standalone at `/website-nav`.
 
-- Desktop bar: logo, links, Log in, and Sign up.
-- Yellow announcement, plus an optional offline bar when `offlineMessage` is set.
-- Services opens a category menu or a store directory, depending on the link's `menu.kind`.
-- Below 960px of container width, the links collapse behind the menu button.
+## Props and state
 
-The current link keeps a pill and uses `#a290f4`. Hovering another tab slides that pill over and turns the label `#c1b5f8`, while the current page stays `#836af0` until the pill returns. Idle labels are `#f5f6fa`. Leaving the bar returns the pill to the current page.
+`WebsiteNav` accepts `items` (links with optional category or directory menus), `brandName`, `brandHref`, `login`, `signup`, `announcement`, `offlineMessage`, and `className`. Pass `activeHref` and `onNavigate` to keep selection inside a preview; without them, links use React Router. `defaultOpenMenu` and `defaultMobileOpen` set the initial menu state.
 
-## Icons
+## Variant and responsive behavior
 
-Add Remix icons in `src/shared/utils/icon.ts`, then render them with Iconify:
+This is the regular website header. Option 2 uses the separate `animated-company-nav` component with different props. Below 960px of container width, the desktop links collapse behind a menu button. The announcement sits below the header; `announcement={null}` hides it.
 
-```tsx
-import { ICON } from '@/shared/utils/icon';
-import { Icon } from '@iconify/react';
+## Copying this folder
 
-<Icon icon={ICON.ARROW_DOWN} fontSize={16} />;
-```
-
-## Usage
-
-```tsx
-import WebsiteNav from '@/shared/components/website-nav';
-
-<WebsiteNav />;
-```
-
-Pass `items` to replace the default links. A link with `menu` becomes a dropdown. `kind: 'categories'` renders icon rows. `kind: 'directory'` renders the department bar, link columns, and optional side rail.
-
-`activeHref` overrides the router path when you need to force the current tab. `announcement={null}` hides the yellow bar. `defaultOpenMenu` and `defaultMobileOpen` open a menu on first render, which is what the stories use.
+The logo SVG is included here. Also copy `src/shared/components/common/PreviewLink.tsx`, `src/shared/components/utils/classNames.ts`, `src/shared/hooks/useOutsideClick.ts`, and `src/shared/utils/icon.ts`, or replace those imports with equivalents. Install `motion`, `@iconify/react`, and `react-router-dom`; render inside a router.

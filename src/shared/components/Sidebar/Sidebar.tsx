@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Logo from '../Logo';
+import logo from './logo.svg';
 import Searchbox from '../Search/Searchbox';
 import { Icon } from '@iconify/react';
 import { SIDEBAR_ROUTES } from '@/shared/constants';
@@ -66,7 +67,7 @@ export default function Sidebar({
   };
 
   const renderContent = (link: NavGroupItem, isActive: boolean, isRecentViewed?: boolean) => {
-    const icon = link.icon ? renderIcon(link.icon) : ICON.DASHBOARD;
+    const icon = link.icon ? renderIcon(link.icon) : ICON.DASHBOARD_GRID;
     const hasSubroute = Boolean(link.subRoutes?.length);
 
     return (
@@ -102,7 +103,7 @@ export default function Sidebar({
         className="w-74 flex flex-col py-5 px-4 shrink-0 z-80 gap-8 h-full rounded-r-3xl relative bg-primary"
       >
         <div className="flex-between shrink-0">
-          <Logo hasLabel />
+          <Logo src={logo} hasLabel inert={isControlled} />
           <button className="flex-center cursor-pointer bg-primary-800 rounded-[14px] text-neutral-50 size-10">
             <Icon icon={'ri:fullscreen-exit-line'} fontSize={18} />
           </button>

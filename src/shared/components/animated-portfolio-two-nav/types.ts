@@ -24,6 +24,10 @@ export interface AnimatedPortfolioTwoNavProps {
   socialLinks?: readonly PortfolioTwoFooterLink[];
   panelImageSrc?: string;
   activeHref?: string;
+  /** Select a destination without changing the browser route in previews. */
+  onNavigate?: (href: string) => void;
+  /** Constrain the overlay to a preview container of this height. */
+  previewHeight?: number;
   defaultOpen?: boolean;
   defaultHoveredId?: string | null;
   className?: string;

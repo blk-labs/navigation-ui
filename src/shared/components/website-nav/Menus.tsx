@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from '@iconify/react';
 import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
@@ -6,23 +7,78 @@ import { classNames } from '../utils/classNames';
 import type { CategoryItem, CategoryMenu, DirectoryMenu, NavMenu } from './types';
 
 interface MenuActions {
-  onNavigate?: () => void;
+  onClose?: () => void;
+  onNavigate?: (href: string) => void;
+  activeHref?: string;
 }
 
 const itemLinkClass =
   'flex cursor-pointer items-start gap-3 rounded-2xl p-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd47e]';
 
-function CategoryLink({ item, onNavigate }: { item: CategoryItem } & MenuActions) {
+function MenuLink({
+  href,
+  children,
+  className,
+  onClose,
+  onNavigate,
+  activeHref,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
+}: {
+  href: string;
+  children: ReactNode;
+  className: string;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
+} & MenuActions) {
+  const sharedProps = {
+    className,
+    'aria-current': activeHref === href ? ('page' as const) : undefined,
+    onMouseEnter,
+    onMouseLeave,
+    onFocus,
+    onBlur,
+  };
+
+  if (onNavigate) {
+    return (
+      <button
+        {...sharedProps}
+        type="button"
+        className={classNames(className, 'cursor-pointer text-left')}
+        onClick={() => {
+          onNavigate(href);
+          onClose?.();
+        }}
+      >
+        {children}
+      </button>
+    );
+  }
+
+  return (
+    <Link {...sharedProps} to={href} onClick={onClose}>
+      {children}
+    </Link>
+  );
+}
+
+function CategoryLink({ item, onClose, onNavigate, activeHref }: { item: CategoryItem } & MenuActions) {
   const { pathname } = useLocation();
   const [hovered, setHovered] = useState(false);
-  const active = pathname === item.href;
+  const active = (activeHref ?? pathname) === item.href;
   const accent = hovered ? 'text-[#c1b5f8]' : 'text-[#f5f6fa]';
 
   return (
-    <Link
-      to={item.href}
-      aria-current={active ? 'page' : undefined}
-      onClick={onNavigate}
+    <MenuLink
+      href={item.href}
+      activeHref={activeHref ?? pathname}
+      onClose={onClose}
+      onNavigate={onNavigate}
       onMouseEnter={() => {
         setHovered(true);
       }}
@@ -59,14 +115,16 @@ function CategoryLink({ item, onNavigate }: { item: CategoryItem } & MenuActions
           {item.description}
         </span>
       </span>
-    </Link>
+    </MenuLink>
   );
 }
 
 export function CategoryPanel({
   menu,
   showLabel = true,
+  onClose,
   onNavigate,
+  activeHref,
 }: { menu: CategoryMenu; showLabel?: boolean } & MenuActions) {
   return (
     <div>
@@ -87,7 +145,12 @@ export function CategoryPanel({
             <ul className="space-y-1">
               {column.items.map((item) => (
                 <li key={item.href}>
-                  <CategoryLink item={item} onNavigate={onNavigate} />
+                  <CategoryLink
+                    item={item}
+                    onClose={onClose}
+                    onNavigate={onNavigate}
+                    activeHref={activeHref}
+                  />
                 </li>
               ))}
             </ul>
@@ -98,20 +161,27 @@ export function CategoryPanel({
   );
 }
 
-export function DirectoryPanel({ menu, onNavigate }: { menu: DirectoryMenu } & MenuActions) {
+export function DirectoryPanel({
+  menu,
+  onClose,
+  onNavigate,
+  activeHref,
+}: { menu: DirectoryMenu } & MenuActions) {
   return (
     <div className="flex flex-col gap-6 @min-[960px]:flex-row @min-[960px]:items-start">
       {menu.rail ? (
         <ul className="flex shrink-0 gap-4 px-1 @min-[960px]:w-28 @min-[960px]:flex-col @min-[960px]:gap-5 @min-[960px]:pt-4">
           {menu.rail.map((link) => (
             <li key={link.href}>
-              <Link
-                to={link.href}
-                onClick={onNavigate}
+              <MenuLink
+                href={link.href}
+                onClose={onClose}
+                onNavigate={onNavigate}
+                activeHref={activeHref}
                 className="text-sm text-[#f5f6fa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd47e]"
               >
                 {link.label}
-              </Link>
+              </MenuLink>
             </li>
           ))}
         </ul>
@@ -119,14 +189,16 @@ export function DirectoryPanel({ menu, onNavigate }: { menu: DirectoryMenu } & M
       <div className="min-w-0 flex-1 overflow-hidden rounded-2xl bg-[#353d57]">
         <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 bg-white px-5 py-3">
           {menu.departments.map((link) => (
-            <Link
+            <MenuLink
               key={link.href}
-              to={link.href}
-              onClick={onNavigate}
+              href={link.href}
+              onClose={onClose}
+              onNavigate={onNavigate}
+              activeHref={activeHref}
               className="text-xs font-semibold text-[#30354a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#30354a]"
             >
               {link.label}
-            </Link>
+            </MenuLink>
           ))}
         </div>
         <div className="grid gap-6 px-5 py-6 @min-[640px]:grid-cols-2 @min-[960px]:grid-cols-5">
@@ -138,13 +210,15 @@ export function DirectoryPanel({ menu, onNavigate }: { menu: DirectoryMenu } & M
               <ul className="mt-3 space-y-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      to={link.href}
-                      onClick={onNavigate}
+                    <MenuLink
+                      href={link.href}
+                      onClose={onClose}
+                      onNavigate={onNavigate}
+                      activeHref={activeHref}
                       className="text-sm text-[#f5f6fa] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd47e]"
                     >
                       {link.label}
-                    </Link>
+                    </MenuLink>
                   </li>
                 ))}
               </ul>
@@ -156,11 +230,16 @@ export function DirectoryPanel({ menu, onNavigate }: { menu: DirectoryMenu } & M
   );
 }
 
-export function DesktopMenu({ menu, onNavigate }: { menu: NavMenu } & MenuActions) {
+export function DesktopMenu({
+  menu,
+  onClose,
+  onNavigate,
+  activeHref,
+}: { menu: NavMenu } & MenuActions) {
   if (menu.kind === 'directory') {
     return (
       <div className="mx-auto w-full max-w-6xl">
-        <DirectoryPanel menu={menu} onNavigate={onNavigate} />
+        <DirectoryPanel menu={menu} onClose={onClose} onNavigate={onNavigate} activeHref={activeHref} />
       </div>
     );
   }
@@ -172,7 +251,13 @@ export function DesktopMenu({ menu, onNavigate }: { menu: NavMenu } & MenuAction
         menu.columns.length > 2 ? 'max-w-6xl' : 'max-w-160',
       )}
     >
-      <CategoryPanel menu={menu} showLabel onNavigate={onNavigate} />
+      <CategoryPanel
+        menu={menu}
+        showLabel
+        onClose={onClose}
+        onNavigate={onNavigate}
+        activeHref={activeHref}
+      />
     </div>
   );
 }

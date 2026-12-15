@@ -1,6 +1,8 @@
 export interface EcommerceLink {
   label: string;
   href: string;
+  image?: string;
+  imageIndex?: number;
 }
 
 export interface EcommerceColumn {
@@ -33,5 +35,7 @@ export interface EcommerceNavProps {
   defaultMenuId?: string | null;
   defaultMobileOpen?: boolean;
   activeHref?: string;
+  /** In controlled previews, use buttons and report the selected destination. */
+  onNavigate?: (href: string) => void;
   className?: string;
 }

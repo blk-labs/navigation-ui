@@ -1,34 +1,17 @@
 # Ecommerce navigation
 
-Library component for the BLK Labs store header. The preview page is `src/modules/pages/ecommerce-nav` at `/ecommerce-nav`. The project homepage only links here. It does not render this component.
+## Demo
 
-## What it renders
+Option 1 (regular) and Option 2 (animated) on `/`; both web and mobile in `/components`. The regular standalone page is `/ecommerce-nav`.
 
-- Desktop bar: logo, search, Account, Help, and Cart, then the category row.
-- Each category opens its five-column menu. The open category keeps a `#836af0` underline.
-- `breadcrumbs` draws the trail under the categories.
-- `offlineMessage` draws the reconnect bar between the dark bar and the categories.
-- Below 960px the bar becomes the hamburger, logo, cart, and search. The menu stacks into one column.
+## Props and state
 
-The layout follows the component width, not the browser window.
+Use `EcommerceNavBase` with `routes`, `activeRoute`, and `onNavigate` for either option. Set `variant="regular"` (the default) or `variant="animated"`. The regular renderer also accepts `brandName`, `brandHref`, `breadcrumbs`, `offlineMessage`, `accountHref`, `helpHref`, `cartHref`, `onSearch`, and `className`. Routes can include link columns and images. `EcommerceNav` is the regular renderer if you need its lower-level `categories` API.
 
-## Icons
+## Variant and responsive behavior
 
-Add Remix icons in `src/shared/utils/icon.ts`, then render them with Iconify:
+The base component maps the same route shape into regular or animated renderers; regular-only props are not passed to the animated renderer. The regular header changes to a compact menu and search below 960px of container width. The animated renderer has its own mobile menu and image-backed category panels.
 
-```tsx
-import { ICON } from '@/shared/utils/icon';
-import { Icon } from '@iconify/react';
+## Copying this folder
 
-<Icon icon={ICON.CART} fontSize={18} />;
-```
-
-## Usage
-
-```tsx
-import EcommerceNav from '@/shared/components/ecommerce-nav';
-
-<EcommerceNav />;
-```
-
-Pass `categories` to replace the store departments. Every default category includes a `menu`. Pass `breadcrumbs` and `offlineMessage` for those variants.
+The regular header's logo SVG is included here. `EcommerceNavBase` needs the sibling `ecommerce-web` folder for Option 2, even when you initially render Option 1. That folder has its own logo SVG. The pair also imports `Logo`, `Search`, `common/PreviewLink`, `utils/classNames`, `hooks/useOutsideClick`, `hooks/useContainerWidth`, and `utils/icon` from `src/shared`. Copy those modules or replace their imports. Install `@iconify/react`, `motion`, and `react-router-dom`; render inside a router. If you only need the regular design, import `EcommerceNav` directly instead of `EcommerceNavBase`.

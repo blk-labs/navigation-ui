@@ -1,31 +1,17 @@
 # Animated company navigation
 
-Library component for a company-site header that expands into a centered menu. The preview page is `src/modules/pages/animated-company-nav` at `/animated-company-nav`. The project homepage only links here. It does not render this component.
+## Demo
 
-## What it renders
+Option 2 on `/`, web and mobile in `/components`, and standalone at `/animated-company-nav`.
 
-- Closed bar: blue (`#3660da`) row with menu button, circular logo, solid and outline actions, plus the yellow announcement (`#ffd47e`).
-- Open panel: the bar expands to about `70vh` and shifts to purple (`#412d9a`); the menu icon becomes close.
-- Each menu row springs in with opacity `0 → 1` (`mass: 1`, `stiffness: 100`, `damping: 20`). Its underline appears on hover and keyboard focus.
-- Menu labels use light `1.875rem` text with a `1.3` line height. The font stack starts with Helvetica Now Display and falls back to Helvetica Neue and the system font.
+## Props and state
 
-## Icons
+`AnimatedCompanyNav` accepts `links`, `brandName`, `brandHref`, `primaryAction`, `secondaryAction`, `announcement`, and `className`. `activeHref` with `onNavigate` lets a preview update selection without changing pages. `defaultOpen` sets the initial panel state; `openHeight` confines it to a fixed preview.
 
-Add Remix icons in `src/shared/utils/icon.ts`, then render them with Iconify:
+## Variant and responsive behavior
 
-```tsx
-import { ICON } from '@/shared/utils/icon';
-import { Icon } from '@iconify/react';
+This is the animated website option; the regular option is the separate `website-nav` component. The blue header expands to a purple menu with animated links. Below 960px of container width, the mobile header and menu fill the available phone height. `announcement={null}` hides the announcement.
 
-<Icon icon={ICON.CLOSE} fontSize={24} />;
-```
+## Copying this folder
 
-## Usage
-
-```tsx
-import AnimatedCompanyNav from '@/shared/components/animated-company-nav';
-
-<AnimatedCompanyNav />;
-```
-
-Pass `links`, `primaryAction`, and `secondaryAction` to replace the defaults. `announcement={null}` hides the yellow bar. `defaultOpen` opens the panel on first render, which is what the stories use.
+The logo SVG is included here. Also copy `src/shared/components/common/PreviewLink.tsx`, `src/shared/components/utils/classNames.ts`, and `src/shared/hooks/useContainerWidth.ts`, or replace those imports. Install `motion` and `react-router-dom`; render inside a router.

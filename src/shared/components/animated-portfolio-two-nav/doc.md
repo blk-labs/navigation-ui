@@ -1,45 +1,17 @@
-# Animated portfolio prototype two navigation
+# Portfolio navigation: dark overlay
 
-Library component for the dark portfolio overlay menu. The preview page is `src/modules/pages/animated-portfolio-two-nav` at `/animated-portfolio-two-nav`. The project homepage only links here. It does not render this component.
+## Demo
 
-## What it renders
+Option 2 in the Portfolio website section on `/`, web and mobile previews in `/components`, and standalone at `/animated-portfolio-two-nav`.
 
-- Closed bar on `#101116`: circular logo, two-line menu icon, bottom rule `#313341`.
-- Desktop open overlay: left image rail (~26% width), blur/dark panel with primary links, project/service sublinks, and footer legal/social links below the first viewport.
-- The complete overlay slides down from above the viewport on open and slides back up on close (600 ms). Its image and links move together; links do not fade in separately.
-- Active or hovered primary link uses `#f1f2f5`; siblings dim to 30% opacity. Idle labels are `#727487`; sublinks are `#52556c`.
-- Hovering or focusing a Projects or Services sublink brightens it and dims its sibling sublinks with the same 200 ms transition.
-- Desktop primary type is `36px` / `44px` and sublinks are `24px` / `32px`, with a fixed secondary column matching the reference. The light font stack uses Segoe UI when Helvetica is unavailable.
+## Props and state
 
-## Mobile menu
+`AnimatedPortfolioTwoNav` accepts `links` (including optional child links), `legalLinks`, `socialLinks`, `panelImageSrc`, `brandName`, `brandHref`, `activeHref`, and `className`. Pass `onNavigate` for in-place preview selection. `defaultOpen` and `defaultHoveredId` set initial states; `previewHeight` bounds the overlay inside a preview.
 
-- The closed header is 128px tall with a 52px mark, larger two-line menu icon, and bottom rule.
-- The overlay keeps the vertical slide but uses a full-screen dark gradient without the desktop image rail.
-- Primary links are stacked in 60px rows. Projects and Services expand one at a time; their six sublinks appear below the selected row while later rows move down.
-- Legal links sit at the lower left and social links at the lower right. Expanding a section pushes them below the first viewport, where they remain available by scrolling.
-- Service sublinks use their full names on mobile while keeping the shorter desktop labels.
+## Variant and responsive behavior
 
-## Image placeholder
+This is the dark Option 2; the blue boxy Option 1 is a separate component. The menu slides down as one panel. Below 960px of container width, it uses a full-screen dark menu without the desktop image rail, and child links expand beneath their parent. The image rail defaults to `panel-image.svg`.
 
-The left rail uses `panel-image.svg` in this folder. Replace that file locally when you have the final art. Pass `panelImageSrc` to point at another asset.
+## Copying this folder
 
-## Icons
-
-The closed menu trigger is the local `menu-icon.svg` (two bars). Close uses Remix via Iconify:
-
-```tsx
-import { ICON } from '@/shared/utils/icon';
-import { Icon } from '@iconify/react';
-
-<Icon icon={ICON.CLOSE} fontSize={14} />;
-```
-
-## Usage
-
-```tsx
-import AnimatedPortfolioTwoNav from '@/shared/components/animated-portfolio-two-nav';
-
-<AnimatedPortfolioTwoNav />;
-```
-
-`defaultOpen` and `defaultHoveredId` are for stories. `activeHref` overrides the router path.
+The logo PNG, menu icon SVG, and panel image SVG are included here. Also copy `src/shared/components/common/PreviewLink.tsx`, `src/shared/components/utils/classNames.ts`, and `src/shared/utils/icon.ts`, or replace those imports. Install `@iconify/react`, `motion`, and `react-router-dom`; render inside a router.

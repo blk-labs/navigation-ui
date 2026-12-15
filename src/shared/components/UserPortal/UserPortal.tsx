@@ -13,8 +13,10 @@ export default function UserPortal({
   agencies,
   activeAgency,
   onAgencyChange,
+  defaultAgencyOpen,
   className,
   contentClassName,
+  agencyContentClassName,
 }: UserPortalProps) {
   const hasAgencies = !!(agencies && agencies.length > 0);
   const currentAgency = agencies?.find((a) => a.value === activeAgency);
@@ -41,7 +43,11 @@ export default function UserPortal({
       </Popover.Trigger>
 
       <Popover.Content
-        className={classNames('mt-7! rounded-2xl! bg-white! @md:-right-15!', contentClassName)}
+        className={classNames(
+          'rounded-2xl! bg-white!',
+          contentClassName ? undefined : 'mt-7! @md:-right-15!',
+          contentClassName,
+        )}
       >
         {(close) => (
           <aside className="flex flex-col gap-3 py-2 px-4 min-w-65">
@@ -53,6 +59,8 @@ export default function UserPortal({
               agencies={agencies}
               activeAgency={activeAgency}
               onAgencyChange={onAgencyChange}
+              defaultAgencyOpen={defaultAgencyOpen}
+              agencyContentClassName={agencyContentClassName}
             />
 
             <hr className="border-0 border-t border-t-neutral-50" />
@@ -113,6 +121,8 @@ function PortalHeader({
   agencies,
   activeAgency,
   onAgencyChange,
+  defaultAgencyOpen,
+  agencyContentClassName,
 }: {
   user: UserPortalProps['user'];
   hasAgencies: boolean;
@@ -120,6 +130,8 @@ function PortalHeader({
   agencies?: UserPortalProps['agencies'];
   activeAgency?: string;
   onAgencyChange?: (agency: string) => void;
+  defaultAgencyOpen?: boolean;
+  agencyContentClassName?: string;
 }) {
   const headerContent = (
     <div className="w-full flex items-center py-2 gap-3">
@@ -147,14 +159,20 @@ function PortalHeader({
   if (!hasAgencies || !agencies) return headerContent;
 
   return (
-    <Popover>
+    <Popover defState={defaultAgencyOpen}>
       <Popover.Menu>
         <Popover.Trigger>
           <button type="button" className="w-full cursor-pointer">
             {headerContent}
           </button>
         </Popover.Trigger>
-        <Popover.Content className="rounded-2xl! bg-white! right-full! mr-3! top-0!">
+        <Popover.Content
+          className={classNames(
+            'rounded-2xl! bg-white! right-full! mr-3!',
+            agencyContentClassName ? undefined : 'top-0!',
+            agencyContentClassName,
+          )}
+        >
           {(close) => (
             <ul className="flex flex-col py-2 px-2 min-w-50">
               {agencies.map((agency) => {

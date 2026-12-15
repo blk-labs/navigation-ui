@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Icon } from '@iconify/react';
+import Icon from './EnterpriseIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
 import { defaultFolders, defaultItems, defaultUser, defaultUtility } from './content';
-import logo from '../website-nav/logo.svg';
+import logo from './logo.svg';
 import type {
   EnterpriseBadge,
   EnterpriseFolder,
@@ -701,7 +701,7 @@ function FolderRow({
       />
       <span className="min-w-0 flex-1 truncate">{folder.label}</span>
       <span className="inline-flex items-center gap-1 rounded-full bg-[#3a415c] px-2 py-0.5 text-[11px] text-[#c5cad6]">
-        <Icon icon={ICON.DASHBOARD} fontSize={12} aria-hidden="true" />
+        <Icon icon={ICON.DASHBOARD_GRID} fontSize={12} aria-hidden="true" />
         {folder.count}
       </span>
     </Link>

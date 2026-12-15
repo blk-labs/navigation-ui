@@ -1,10 +1,9 @@
-import { Icon } from '@iconify/react';
 import { useState } from 'react';
 import type { BaseProps } from './types';
 import { ICON } from '@/shared/utils/icon';
 import { AnimatePresence, motion } from 'motion/react';
-import { renderIcon } from '../common/RenderIcon';
 import AnimatedNav from './AnimatedNav';
+import MobileNavIcon from './MobileNavIcon';
 
 export default function MobileNavBase({
   routes,
@@ -45,14 +44,19 @@ function Regular({ routes, activeRoute, onNavigate, maxVisibleRoutes }: BaseProp
               onNavigate(r.route);
               setMoreOpen(false);
             }}
-            className={`col-center rounded-lg cursor-pointer transition-all ease-in duration-150  size-15 text-[10px] gap-px ${
+            className={`relative col-center rounded-lg cursor-pointer transition-all ease-in duration-150  size-15 text-[10px] gap-px ${
               active
                 ? ' bg-primary-800 text-secondary-200 ring ring-primary-700 font-bold'
                 : 'text-primary-500 border-none'
             }`}
           >
-            {renderIcon(active ? (r.activeIcon ?? r.icon) : r.icon)}
+            <MobileNavIcon icon={active ? (r.activeIcon ?? r.icon) : r.icon} />
             <span className="max-w-[80%] truncate">{r.label}</span>
+            {r.badge !== undefined ? (
+              <span className="absolute right-2 top-1.5 grid size-3.5 place-items-center rounded-full bg-[#ef4444] text-[8px] font-semibold leading-none text-white">
+                {r.badge}
+              </span>
+            ) : null}
           </button>
         );
       })}
@@ -95,7 +99,7 @@ function Regular({ routes, activeRoute, onNavigate, maxVisibleRoutes }: BaseProp
                     }`}
                   >
                     <span>{r.label}</span>
-                    {renderIcon(active ? (r.activeIcon ?? r.icon) : r.icon)}
+                    <MobileNavIcon icon={active ? (r.activeIcon ?? r.icon) : r.icon} />
                   </motion.button>
                 );
               })}
@@ -112,10 +116,9 @@ function Regular({ routes, activeRoute, onNavigate, maxVisibleRoutes }: BaseProp
               overflowActive && !moreOpen ? 'ring-2 ring-secondary-200' : ''
             }`}
           >
-            <Icon
+            <MobileNavIcon
               icon={ICON.PLUS}
-              fontSize={27}
-
+              size={27}
               className={`transition-all ease-in duration-100 ${moreOpen ? 'rotate-45' : ''}`}
             />
           </button>

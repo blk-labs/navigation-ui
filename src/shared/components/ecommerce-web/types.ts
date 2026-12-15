@@ -1,12 +1,15 @@
 export interface SubRoute {
   label: string;
   route: string;
-  image: string;
+  image?: string;
+  imageIndex?: number;
   group?: string;
 }
 
 export interface EcomNavRoute {
   label: string;
+  /** Destination for categories without a submenu. */
+  route?: string;
   subRoutes?: SubRoute[];
 }
 
@@ -28,5 +31,6 @@ export interface MobileMenuProps {
   onToggle: (label: string) => void;
   activeSubRoute?: string;
   onNavigate?: (route: string) => void;
+  onCategoryNavigate: (route: EcomNavRoute) => void;
   onClose: () => void;
 }

@@ -42,9 +42,18 @@ export interface UserPortalProps {
   /** Callback when an agency is selected */
   onAgencyChange?: (agency: string) => void;
 
+  /** Initial open state for the user menu in a preview. */
+  defaultOpen?: boolean;
+
+  /** Initial open state for the agency menu in a preview. */
+  defaultAgencyOpen?: boolean;
+
   /** Additional class name for the outer Menu wrapper */
   className?: string;
 
   /** Additional class name for the Popover.Content dropdown */
   contentClassName?: string;
+
+  /** Additional class name for the agency dropdown */
+  agencyContentClassName?: string;
 }

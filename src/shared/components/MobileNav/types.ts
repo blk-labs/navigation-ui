@@ -7,6 +7,7 @@ export interface NavRoute {
   route: string;
   icon?: ReactNode | string;
   activeIcon?: ReactNode | string;
+  badge?: number;
 }
 
 export interface BaseProps {

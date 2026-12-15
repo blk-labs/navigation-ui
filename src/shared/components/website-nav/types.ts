@@ -51,6 +51,8 @@ export interface WebsiteNavProps {
   brandHref?: string;
   items?: WebsiteNavItem[];
   activeHref?: string;
+  /** In controlled previews, report selections instead of changing the URL. */
+  onNavigate?: (href: string) => void;
   announcement?: string | null;
   offlineMessage?: string;
   login?: NavAction | null;

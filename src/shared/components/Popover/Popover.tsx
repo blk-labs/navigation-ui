@@ -117,6 +117,8 @@ Popover.Trigger = function Trigger({
 
     if (alignTop) {
       setIsNearBottom(true);
+    } else if (rect.top >= window.innerHeight || rect.bottom <= 0) {
+      setIsNearBottom(false);
     } else if (window.innerHeight - rect.bottom < 200) {
       setIsNearBottom(true);
     } else {

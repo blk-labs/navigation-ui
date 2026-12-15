@@ -7,7 +7,7 @@ export const defaultUser: EnterpriseUser = {
 };
 
 export const defaultItems: EnterpriseNavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', href: '/', icon: ICON.DASHBOARD },
+  { id: 'dashboard', label: 'Dashboard', href: '/', icon: ICON.DASHBOARD_GRID },
   { id: 'activity', label: 'Activity', href: '/activity', icon: ICON.NOTIFICATION },
   {
     id: 'user-management',

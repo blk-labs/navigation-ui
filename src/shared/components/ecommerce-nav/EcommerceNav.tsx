@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
+import Icon from './EcommerceIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { ICON } from '@/shared/utils/icon';
 import { useOutsideClick } from '@/shared/hooks/useOutsideClick';
 import { classNames } from '../utils/classNames';
-import logo from '../website-nav/logo.svg';
+import PreviewLink from '../common/PreviewLink';
+import logo from './logo.svg';
 import { defaultAccountHref, defaultCartHref, defaultCategories, defaultHelpHref } from './content';
 import type { EcommerceCategory, EcommerceColumn, EcommerceNavProps } from './types';
 
@@ -85,11 +86,15 @@ function SearchField({ onSearch }: { onSearch?: (query: string) => void }) {
 function MenuColumns({
   columns,
   stacked,
+  onClose,
   onNavigate,
+  activeHref,
 }: {
   columns: readonly EcommerceColumn[];
   stacked?: boolean;
-  onNavigate?: () => void;
+  onClose?: () => void;
+  onNavigate?: (href: string) => void;
+  activeHref?: string;
 }) {
   return (
     <div className={stacked ? 'space-y-7' : 'grid grid-cols-5 gap-8'}>
@@ -101,16 +106,36 @@ function MenuColumns({
           <ul className="mt-4 space-y-3">
             {column.links.map((link) => (
               <li key={link.href}>
-                <Link
-                  to={link.href}
-                  className={classNames(
-                    'text-sm font-medium text-[#f5f6fa] hover:text-[#c1b5f8]',
-                    focusRing,
-                  )}
-                  onClick={onNavigate}
-                >
-                  {link.label}
-                </Link>
+                {onNavigate ? (
+                  <button
+                    type="button"
+                    aria-current={activeHref === link.href ? 'page' : undefined}
+                    className={classNames(
+                      'cursor-pointer text-left text-sm font-medium text-[#f5f6fa] hover:text-[#c1b5f8]',
+                      focusRing,
+                      activeHref === link.href && 'underline underline-offset-4',
+                    )}
+                    onClick={() => {
+                      onNavigate(link.href);
+                      onClose?.();
+                    }}
+                  >
+                    {link.label}
+                  </button>
+                ) : (
+                  <Link
+                    to={link.href}
+                    aria-current={activeHref === link.href ? 'page' : undefined}
+                    className={classNames(
+                      'text-sm font-medium text-[#f5f6fa] hover:text-[#c1b5f8]',
+                      focusRing,
+                      activeHref === link.href && 'underline underline-offset-4',
+                    )}
+                    onClick={onClose}
+                  >
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -133,6 +158,7 @@ export default function EcommerceNav({
   defaultMenuId = null,
   defaultMobileOpen = false,
   activeHref,
+  onNavigate,
   className,
 }: EcommerceNavProps) {
   const location = useLocation();
@@ -206,27 +232,38 @@ export default function EcommerceNav({
           data-ecommerce-desktop=""
           className="mx-auto hidden h-[88px] max-w-360 items-center gap-8 px-8 @min-[960px]:flex"
         >
-          <Link to={brandHref} className="shrink-0" aria-label={brandName}>
+          <PreviewLink
+            to={brandHref}
+            preview={Boolean(onNavigate)}
+            className="shrink-0"
+            ariaLabel={brandName}
+          >
             <img src={logo} alt="" className="h-10 w-auto" />
-          </Link>
+          </PreviewLink>
           <div className="mx-auto w-full max-w-xl">
             <SearchField onSearch={onSearch} />
           </div>
           <div className="flex shrink-0 items-center gap-5 text-sm">
-            <Link
+            <PreviewLink
               to={accountHref}
+              preview={Boolean(onNavigate)}
               className={classNames('inline-flex items-center gap-2', focusRing)}
             >
               Account
               <Icon icon={ICON.ACCOUNT} fontSize={16} aria-hidden="true" />
-            </Link>
-            <Link to={helpHref} className={classNames('inline-flex items-center gap-2', focusRing)}>
+            </PreviewLink>
+            <PreviewLink
+              to={helpHref}
+              preview={Boolean(onNavigate)}
+              className={classNames('inline-flex items-center gap-2', focusRing)}
+            >
               Help
               <Icon icon={ICON.HELP} fontSize={16} aria-hidden="true" />
-            </Link>
-            <Link
+            </PreviewLink>
+            <PreviewLink
               to={cartHref}
-              aria-label="Cart"
+              preview={Boolean(onNavigate)}
+              ariaLabel="Cart"
               className={classNames(
                 'flex px-2.5 py-4 gap-2  rounded-[14px] bg-[#3a4260]',
                 focusRing,
@@ -234,7 +271,7 @@ export default function EcommerceNav({
             >
               <Icon icon={ICON.CART} fontSize={20} aria-hidden="true" />
               Cart
-            </Link>
+            </PreviewLink>
           </div>
         </div>
 
@@ -258,19 +295,20 @@ export default function EcommerceNav({
             >
               <Icon icon={ICON.MENU} fontSize={20} aria-hidden="true" />
             </button>
-            <Link to={brandHref} aria-label={brandName}>
+            <PreviewLink to={brandHref} preview={Boolean(onNavigate)} ariaLabel={brandName}>
               <img src={logo} alt="" className="h-10 w-auto" />
-            </Link>
-            <Link
+            </PreviewLink>
+            <PreviewLink
               to={cartHref}
-              aria-label="Cart"
+              preview={Boolean(onNavigate)}
+              ariaLabel="Cart"
               className={classNames(
                 'grid size-11 place-items-center rounded-xl bg-[#3a4260]',
                 focusRing,
               )}
             >
               <Icon icon={ICON.CART} fontSize={20} aria-hidden="true" />
-            </Link>
+            </PreviewLink>
           </div>
           <div className="mt-4">
             <SearchField onSearch={onSearch} />
@@ -311,6 +349,27 @@ export default function EcommerceNav({
                         <span className="absolute inset-x-0 -bottom-4 h-1 rounded-tl-2xl rounded-tr-2xl bg-[#836af0]" />
                       ) : null}
                     </button>
+                  ) : onNavigate ? (
+                    <button
+                      type="button"
+                      aria-current={category.id === routeId ? 'page' : undefined}
+                      className={classNames(
+                        'relative block cursor-pointer pb-1 text-sm text-[#2e3348]',
+                        focusRing,
+                      )}
+                      onMouseEnter={() => {
+                        setHoveredId(null);
+                      }}
+                      onClick={() => {
+                        onNavigate(category.href);
+                        closeMenus();
+                      }}
+                    >
+                      {category.label}
+                      {current ? (
+                        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#836af0]" />
+                      ) : null}
+                    </button>
                   ) : (
                     <Link
                       to={category.href}
@@ -322,10 +381,7 @@ export default function EcommerceNav({
                       onMouseEnter={() => {
                         setHoveredId(null);
                       }}
-                      onClick={() => {
-                        setPinnedId(null);
-                        setMobileOpen(false);
-                      }}
+                      onClick={closeMenus}
                     >
                       {category.label}
                       {current ? (
@@ -345,7 +401,12 @@ export default function EcommerceNav({
               ref={menuPanelRef}
               className="mx-auto max-w-330 rounded-3xl border-8 border-[#30354a] bg-[#353d57] px-8 py-8 shadow-[0_18px_40px_rgba(16,18,32,0.18)]"
             >
-              <MenuColumns columns={openCategory.menu} onNavigate={closeMenus} />
+              <MenuColumns
+                columns={openCategory.menu}
+                onClose={closeMenus}
+                onNavigate={onNavigate}
+                activeHref={pathname}
+              />
             </div>
           </div>
         ) : null}
@@ -354,7 +415,13 @@ export default function EcommerceNav({
       {mobileOpen && mobileCategory?.menu ? (
         <div className="bg-white px-4 py-4 @min-[960px]:hidden">
           <div className="rounded-3xl border-8 border-[#30354a] bg-[#353d57] px-6 py-6">
-            <MenuColumns columns={mobileCategory.menu} stacked onNavigate={closeMenus} />
+            <MenuColumns
+              columns={mobileCategory.menu}
+              stacked
+              onClose={closeMenus}
+              onNavigate={onNavigate}
+              activeHref={pathname}
+            />
           </div>
         </div>
       ) : null}
@@ -382,6 +449,17 @@ export default function EcommerceNav({
                     <span aria-current="page" className="text-[#c0c7da]">
                       {crumb.label}
                     </span>
+                  ) : onNavigate ? (
+                    <button
+                      type="button"
+                      className={classNames('text-[#8fb5f0] hover:text-[#6a9cec]', focusRing)}
+                      onClick={() => {
+                        onNavigate(crumb.href);
+                        closeMenus();
+                      }}
+                    >
+                      {crumb.label}
+                    </button>
                   ) : (
                     <Link
                       to={crumb.href}
